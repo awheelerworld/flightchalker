@@ -114,6 +114,37 @@ html,body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif
 .throw-add:hover{background:var(--gl)}
 
 /* Numpad */
+/* Voice entry */
+.voice-btn{width:100%;min-height:52px;margin-bottom:.5rem;background:var(--s3);border:2px solid var(--green);border-radius:8px;color:var(--gl);font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.voice-btn.listening{background:#1a2a1e;border-color:var(--amber);color:var(--amber);animation:fcvPulse 1.2s ease-in-out infinite}
+@keyframes fcvPulse{0%,100%{box-shadow:0 0 0 0 rgba(242,207,74,.45)}50%{box-shadow:0 0 0 8px rgba(242,207,74,0)}}
+@media (prefers-reduced-motion:reduce){.voice-btn.listening{animation:none}}
+.voice-status{font-size:.82rem;color:var(--dim);min-height:1.2em;margin-bottom:.5rem;text-align:center;line-height:1.35}
+.voice-confirm{background:var(--s3);border:2px solid var(--amber);border-radius:10px;padding:.8rem;margin-bottom:.6rem;text-align:center}
+.vc-heard{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.vc-score{font-family:'Barlow Condensed',sans-serif;font-size:3rem;font-weight:900;line-height:1.05;color:var(--text)}
+.vc-detail{font-size:.9rem;color:var(--text);margin-bottom:.25rem}
+.vc-count{font-size:.8rem;color:var(--dim);min-height:1.1em;margin-bottom:.5rem}
+.vc-btns{display:flex;gap:.5rem}
+.vc-btns button{flex:1;min-height:48px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.vc-cancel{background:#2a1010;border:2px solid var(--red);color:#ff8080}
+.vc-ok{background:var(--green);border:2px solid var(--green);color:#fff}
+
+.input-tools{display:flex;gap:.5rem}
+.input-tools .voice-btn{flex:1;min-width:0}
+.board-btn{border-color:var(--amber);color:var(--amber)}
+.board-panel{margin-bottom:.75rem}
+.board-panel svg{display:block;width:100%;max-width:460px;margin:0 auto;height:auto;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.bd-top{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.4rem}
+.bd-chips{display:flex;gap:.35rem}
+.bd-chip{min-width:3.1rem;text-align:center;padding:.3rem .5rem;border:1px solid var(--border);border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;color:var(--dim)}
+.bd-chip.on{color:var(--text);border-color:var(--amber);background:var(--s3)}
+.bd-total{font-size:.88rem;color:var(--text);flex:1;min-width:140px}
+.bd-msg{font-size:.8rem;color:#ff8080;min-height:1.1em;text-align:center}
+.bd-btns{display:flex;gap:.4rem;margin-top:.4rem}
+.bd-b{flex:1;min-height:48px;border-radius:8px;background:var(--s3);border:1px solid var(--border);color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;touch-action:manipulation}
+.bd-go{background:var(--green);border-color:var(--green);color:#fff}
+.bd-go:disabled{opacity:.45}
 .numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-bottom:.75rem}
 .np-btn{background:var(--s3);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:700;padding:.7rem .4rem;min-height:48px;cursor:pointer;transition:all .12s;text-align:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .np-btn:active,.np-btn:hover{background:var(--green);border-color:var(--green);color:white}
@@ -686,6 +717,35 @@ html[data-skin="dartboard"] .killer-badge{background:#101010;color:#e0243a;borde
       <div class="throw-title" id="throw-title">Player 1's turn — enter 3-dart total</div>
       <input type="number" id="score-input" class="throw-input" placeholder="0" min="0" max="180" readonly
         style="width:100%;text-align:center;font-size:2.5rem;margin-bottom:.75rem;background:var(--bg);border:2px solid var(--border);border-radius:8px;color:var(--text);padding:.75rem;font-family:'Barlow Condensed',sans-serif;font-weight:900">
+      <div id="voice-row">
+        <div class="input-tools">
+          <button type="button" id="voice-btn" class="voice-btn" style="display:none" onclick="fcvStart()" aria-pressed="false" aria-label="Say your score out loud">🎙 Say score</button>
+          <button type="button" id="board-btn" class="voice-btn board-btn" onclick="fcbToggle()" aria-pressed="false" aria-label="Enter darts by tapping a dartboard">🎯 Tap board</button>
+        </div>
+        <div id="voice-status" class="voice-status" role="status" aria-live="polite"></div>
+        <div id="voice-confirm" class="voice-confirm" style="display:none" role="alertdialog" aria-live="assertive" aria-label="Confirm the score you said">
+          <div class="vc-heard">Heard</div>
+          <div class="vc-score" id="voice-conf-score"></div>
+          <div class="vc-detail" id="voice-conf-detail"></div>
+          <div class="vc-count" id="voice-conf-count"></div>
+          <div class="vc-btns">
+            <button type="button" class="vc-cancel" onclick="fcvCancelConfirm()">Cancel</button>
+            <button type="button" class="vc-ok" onclick="fcvSubmit()">Submit now</button>
+          </div>
+        </div>
+      </div>
+      <div id="board-panel" class="board-panel" style="display:none">
+        <div class="bd-top"><div id="board-chips" class="bd-chips"><span class="bd-chip">–</span><span class="bd-chip">–</span><span class="bd-chip">–</span></div>
+          <div id="board-total" class="bd-total" role="status" aria-live="polite">Tap where each dart landed</div></div>
+        <svg id="board-svg" viewBox="0 0 440 440" role="img" aria-label="Dartboard. Tap where each dart landed." style="touch-action:manipulation"></svg>
+        <div id="board-msg" class="bd-msg" role="status" aria-live="polite"></div>
+        <div class="bd-btns">
+          <button type="button" class="bd-b" onclick="fcbMiss()">Miss</button>
+          <button type="button" class="bd-b" onclick="fcbUndoDart()">↩ Dart</button>
+          <button type="button" class="bd-b" onclick="fcbClear()">Clear</button>
+          <button type="button" id="board-submit" class="bd-b bd-go" onclick="fcbSubmit()" disabled>Submit</button>
+        </div>
+      </div>
       <div class="numpad" id="numpad"></div>
       <div class="action-row">
         <button class="btn-undo" onclick="undoLast()">↩ Undo</button>
@@ -1321,6 +1381,7 @@ function buildNumpad(){
 
 function numpadPress(val){
   var inp=document.getElementById('score-input');
+  gs.pendingDarts=null;
   if(val==='⌫'){
     gs.inputVal=gs.inputVal.slice(0,-1);
   } else if(val==='CLR'){
@@ -1356,6 +1417,369 @@ function updateInputDisplay(){
 }
 
 // ── Submit score ───────────────────────────────────────────────────────────────
+// ── Voice score parser ─────────────────────────────────────────────────────
+var FCV_UNITS={zero:0,oh:0,o:0,nought:0,none:0,nil:0,one:1,won:1,two:2,to:2,too:2,three:3,four:4,for:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
+var FCV_TENS={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+function fcvNorm(t){
+  return String(t||'').toLowerCase().replace(/[-–,.!?]/g,' ').replace(/\b(\d+)\s*(st|nd|rd|th)\b/g,'$1')
+    .replace(/\btriple\b/g,'treble').replace(/\bbullseye\b|\bbull's eye\b|\bbulls eye\b|\bbulls\b/g,'bull')
+    .replace(/\s+/g,' ').trim();
+}
+// words -> number (0..180) or null
+function fcvNumber(words){
+  if(!words.length)return null;
+  if(words.length===1&&/^\d+$/.test(words[0]))return parseInt(words[0],10);
+  if(words.every(function(w){return /^\d+$/.test(w);}))return parseInt(words.join(''),10);
+  var w=words.filter(function(x){return x!=='and'&&x!=='a'||false;});
+  var lead=words[0]==='a'; // "a hundred and ..."
+  w=words.filter(function(x){return x!=='and';});
+  if(w[0]==='a')w[0]='one';
+  // "ton" / "ton forty"
+  if(w[0]==='ton'){w[0]='hundred';w.unshift('one');}
+  // single digits spoken one by one: "one four zero"
+  if(w.length>=2&&w.every(function(x){return FCV_UNITS[x]!==undefined&&FCV_UNITS[x]<10;})&&w.indexOf('hundred')<0){
+    return parseInt(w.map(function(x){return FCV_UNITS[x];}).join(''),10);
+  }
+  // "one eighty", "one forty five" -> 1xx (no 'hundred')
+  if(w[0]==='one'&&w.length>=2&&w.indexOf('hundred')<0&&(FCV_TENS[w[1]]!==undefined||(FCV_UNITS[w[1]]!==undefined&&FCV_UNITS[w[1]]>=10))){
+    w=['one','hundred'].concat(w.slice(1));
+  }
+  var total=0,cur=0,seen=false;
+  for(var i=0;i<w.length;i++){
+    var x=w[i];
+    if(/^\d+$/.test(x)){cur+=parseInt(x,10);seen=true;}
+    else if(FCV_UNITS[x]!==undefined){cur+=FCV_UNITS[x];seen=true;}
+    else if(FCV_TENS[x]!==undefined){cur+=FCV_TENS[x];seen=true;}
+    else if(x==='hundred'){cur=(cur||1)*100;seen=true;}
+    else return null;
+  }
+  total+=cur;
+  return seen?total:null;
+}
+// dart-by-dart: "treble twenty, single five, bull" -> {total, darts[]}
+function fcvDarts(t){
+  var words=t.split(' '),darts=[],mult=1,buf=[],bull=false,outer=false;
+  function flush(){
+    if(!buf.length&&!bull&&!outer&&mult===1)return;
+  }
+  var i=0,cur=null;
+  function push(v,label){darts.push({v:v,label:label});mult=1;buf=[];}
+  while(i<words.length){
+    var w=words[i];
+    if(w==='treble'){mult=3;i++;continue;}
+    if(w==='double'){mult=2;i++;continue;}
+    if(w==='single'){mult=1;i++;continue;}
+    if(w==='miss'||w==='missed'||w==='nothing'){push(0,'miss');i++;continue;}
+    if(w==='outer'||w==='bull'){
+      // collect "outer" / "bull" / "twenty five"
+      if(w==='bull'){push(50,'bull');i++;continue;}
+      if(words[i+1]==='bull'){push(25,'outer');i+=2;continue;}
+      push(25,'25');i++;if(words[i]==='twenty'&&words[i+1]==='five')i+=2;continue;
+    }
+    // number word(s): try longest run of number words (max 2: "twenty five" not valid for darts except 25)
+    var run=[],j=i;
+    while(j<words.length&&(FCV_UNITS[words[j]]!==undefined||FCV_TENS[words[j]]!==undefined||/^\d+$/.test(words[j]))&&run.length<2){run.push(words[j]);j++;}
+    if(!run.length)return null;
+    var n=fcvNumber(run);
+    if(n===null)return null;
+    if(run.length===2&&n>20&&n!==25){ // e.g. "twenty one" is not a dart: treat as two darts
+      var a=fcvNumber([run[0]]),b=fcvNumber([run[1]]);
+      if(a===null||b===null)return null;
+      var base=mult; push(a*base,(base>1?(base===3?'T':'D'):'')+a); push(b,''+b);
+      i=j;continue;
+    }
+    if(!((n>=1&&n<=20)||n===25))return null;
+    if(n===25&&mult===3)return null;
+    push(n*mult,(mult===3?'T':mult===2?'D':'')+n);
+    i=j;
+  }
+  if(!darts.length||darts.length>3)return null;
+  var total=darts.reduce(function(s,d){return s+d.v;},0);
+  return {total:total,darts:darts};
+}
+// -> {type:'score',value,detail} | {type:'bust'} | {type:'undo'} | null
+function parseVoiceScore(text){
+  var t=fcvNorm(text);
+  if(!t)return null;
+  if(/\b(bust|busted|no finish)\b/.test(t))return {type:'bust'};
+  if(/^(undo|go back|take that back|back|cancel that)$/.test(t))return {type:'undo'};
+  if(/^(no score|nothing|zero|nil|none|nought|miss|missed all|no scorer)$/.test(t))return {type:'score',value:0,detail:'No score'};
+  if(/^(maximum|max|one hundred and eighty|one eighty)$/.test(t))return {type:'score',value:180,detail:'180'};
+  if(/\b(treble|double|single|bull|outer|miss|missed)\b/.test(t)){
+    var d=fcvDarts(t);
+    if(d&&d.total>=0&&d.total<=180)return {type:'score',value:d.total,detail:d.darts.map(function(x){return x.label;}).join(' + ')+' = '+d.total};
+    return null;
+  }
+  var words=t.split(' ');
+  var n=fcvNumber(words);
+  if(n!==null&&n>=0&&n<=180)return {type:'score',value:n,detail:''};
+  return null;
+}
+
+// ── Voice entry (501 / 301 and other X01 screens) ───────────────────────────
+var fcvRec=null,fcvListening=false,fcvTimer=null,fcvCount=0;
+function fcvSupported(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition);}
+function fcvStatus(msg,isErr){
+  var el=document.getElementById('voice-status');
+  if(!el)return;
+  el.textContent=msg||'';
+  el.style.color=isErr?'#ff8080':'var(--dim)';
+}
+function fcvInit(){
+  var vb=document.getElementById('voice-btn');
+  if(vb&&fcvSupported())vb.style.display='';
+}
+document.addEventListener('DOMContentLoaded',fcvInit);
+
+function fcvStart(){
+  if(!fcvSupported()){toast('Voice entry is not supported in this browser',true);return;}
+  if(fcvListening){fcvStop();return;}
+  fcvCancelConfirm(true);
+  var ack=false;
+  try{ack=localStorage.getItem('fc_voice_ack')==='1';}catch(e){}
+  if(!ack){
+    if(!confirm('Voice entry uses your browser’s speech recognition. In Chrome the audio is sent to Google to be turned into text. Flight Chalker does not record or keep it.\n\nTap OK to continue.'))return;
+    try{localStorage.setItem('fc_voice_ack','1');}catch(e){}
+  }
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var rec=new SR();
+  rec.lang='en-GB';
+  rec.interimResults=false;
+  rec.maxAlternatives=5;
+  rec.continuous=false;
+  var handled=false;
+  rec.onresult=function(ev){
+    handled=true;
+    var res=ev.results[0],parsed=null,heard=res[0].transcript;
+    for(var i=0;i<res.length&&!parsed;i++){parsed=parseVoiceScore(res[i].transcript);}
+    fcvHandle(parsed,heard);
+  };
+  rec.onerror=function(ev){
+    handled=true;
+    var m={'not-allowed':'Microphone is blocked. Allow it in your browser settings to use voice entry.','service-not-allowed':'Microphone is blocked. Allow it in your browser settings to use voice entry.','no-speech':'Didn’t hear anything. Tap the mic and try again.','audio-capture':'No microphone found.','network':'Voice entry needs an internet connection.'};
+    fcvStatus(m[ev.error]||'Voice entry stopped. Tap the mic to try again.',true);
+  };
+  rec.onend=function(){
+    fcvListening=false;fcvSetBtn();
+    if(!handled)fcvStatus('Didn’t catch that. Tap the mic and try again.',true);
+  };
+  try{
+    rec.start();fcvRec=rec;fcvListening=true;fcvSetBtn();
+    fcvStatus('Listening… say the score, e.g. “one forty” or “treble twenty, five, bull”');
+  }catch(e){fcvListening=false;fcvSetBtn();fcvStatus('Could not start the microphone.',true);}
+}
+function fcvStop(){try{if(fcvRec)fcvRec.stop();}catch(e){}}
+function fcvSetBtn(){
+  var b=document.getElementById('voice-btn');
+  if(!b)return;
+  b.classList.toggle('listening',fcvListening);
+  b.textContent=fcvListening?'🎙 Listening… tap to stop':'🎙 Say score';
+  b.setAttribute('aria-pressed',fcvListening?'true':'false');
+}
+function fcvHandle(p,heard){
+  if(!p){fcvStatus('Heard “'+heard+'” but couldn’t read a score from it. Try again.',true);return;}
+  if(p.type==='undo'){fcvStatus('');undoLast();return;}
+  if(p.type==='bust'){fcvStatus('');markBust();return;}
+  var val=p.value;
+  gs.pendingDarts=null;
+  gs.inputVal=String(val);
+  var inp=document.getElementById('score-input');
+  inp.value=gs.inputVal;updateInputDisplay();
+  var remaining=gs.scores[gs.currentPlayer],left=remaining-val;
+  var note;
+  if(left<0||(gs.doubleFinish&&left===1))note='That is a bust';
+  else if(left===0)note='Checkout!';
+  else note='Leaves '+left;
+  fcvConfirm(val,p.detail,note,left===0);
+}
+function fcvConfirm(val,detail,note,isCheckout){
+  var box=document.getElementById('voice-confirm');
+  document.getElementById('voice-conf-score').textContent=val;
+  document.getElementById('voice-conf-detail').textContent=(detail&&detail!==String(val)?detail+' · ':'')+note;
+  box.style.display='block';
+  fcvStatus('');
+  fcvCount=isCheckout?0:4;
+  var cd=document.getElementById('voice-conf-count');
+  clearInterval(fcvTimer);
+  if(!fcvCount){cd.textContent='';return;}
+  cd.textContent='Submitting in '+fcvCount+'…';
+  fcvTimer=setInterval(function(){
+    fcvCount--;
+    if(fcvCount<=0){clearInterval(fcvTimer);fcvSubmit();}
+    else cd.textContent='Submitting in '+fcvCount+'…';
+  },1000);
+}
+function fcvCancelConfirm(silent){
+  clearInterval(fcvTimer);
+  var box=document.getElementById('voice-confirm');
+  if(box&&box.style.display!=='none'){
+    box.style.display='none';
+    gs.inputVal='';
+    var inp=document.getElementById('score-input');
+    if(inp){inp.value='';inp.style.borderColor='var(--border)';inp.style.color='var(--text)';}
+    if(!silent)fcvStatus('Cancelled. Tap the mic to say the score again.');
+  }
+}
+function fcvSubmit(){
+  clearInterval(fcvTimer);
+  var box=document.getElementById('voice-confirm');
+  if(box)box.style.display='none';
+  submitScore();
+}
+
+
+// ── Tap-the-board entry (X01) ───────────────────────────────────────────────
+var FCB_ORDER=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+var FCB={open:false,darts:[]};
+var FCB_S=1.1,FCB_C=220; // px per mm, centre of the 440 viewBox
+var FCB_R={bull:6.35,outer:15.9,tIn:99,tOut:107,dIn:162,dOut:170};
+function fcbPol(r,deg){var a=(deg-90)*Math.PI/180;return [FCB_C+r*FCB_S*Math.cos(a),FCB_C+r*FCB_S*Math.sin(a)];}
+function fcbWedge(r1,r2,a1,a2){
+  var p1=fcbPol(r2,a1),p2=fcbPol(r2,a2),p3=fcbPol(r1,a2),p4=fcbPol(r1,a1);
+  return 'M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' A'+(r2*FCB_S).toFixed(1)+' '+(r2*FCB_S).toFixed(1)+' 0 0 1 '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)
+    +' L'+p3[0].toFixed(1)+' '+p3[1].toFixed(1)+' A'+(r1*FCB_S).toFixed(1)+' '+(r1*FCB_S).toFixed(1)+' 0 0 0 '+p4[0].toFixed(1)+' '+p4[1].toFixed(1)+' Z';
+}
+function fcbBuild(){
+  var svg=document.getElementById('board-svg');
+  if(!svg||svg.getAttribute('data-built'))return;
+  var h='<circle cx="'+FCB_C+'" cy="'+FCB_C+'" r="'+(FCB_R.dOut*FCB_S+14)+'" fill="#0b0f0c" stroke="#2a3a2e" stroke-width="2"/>';
+  for(var i=0;i<20;i++){
+    var a1=i*18-9,a2=i*18+9,even=i%2===0;
+    var sc=even?'#17201a':'#e9dfc4',rc=even?'#c0392b':'#2f7d4a';
+    h+='<path d="'+fcbWedge(FCB_R.outer,FCB_R.tIn,a1,a2)+'" fill="'+sc+'" stroke="#8a8f86" stroke-width=".6"/>';
+    h+='<path d="'+fcbWedge(FCB_R.tIn,FCB_R.tOut,a1,a2)+'" fill="'+rc+'" stroke="#8a8f86" stroke-width=".6"/>';
+    h+='<path d="'+fcbWedge(FCB_R.tOut,FCB_R.dIn,a1,a2)+'" fill="'+sc+'" stroke="#8a8f86" stroke-width=".6"/>';
+    h+='<path d="'+fcbWedge(FCB_R.dIn,FCB_R.dOut,a1,a2)+'" fill="'+rc+'" stroke="#8a8f86" stroke-width=".6"/>';
+    var tp=fcbPol(FCB_R.dOut+9.5,i*18);
+    h+='<text x="'+tp[0].toFixed(1)+'" y="'+(tp[1]+5).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#e9dfc4" font-family="Barlow Condensed,sans-serif">'+FCB_ORDER[i]+'</text>';
+  }
+  h+='<circle cx="'+FCB_C+'" cy="'+FCB_C+'" r="'+(FCB_R.outer*FCB_S)+'" fill="#2f7d4a" stroke="#8a8f86" stroke-width=".6"/>';
+  h+='<circle cx="'+FCB_C+'" cy="'+FCB_C+'" r="'+(FCB_R.bull*FCB_S)+'" fill="#c0392b" stroke="#8a8f86" stroke-width=".6"/>';
+  h+='<g id="board-darts"></g>';
+  svg.innerHTML=h;
+  svg.setAttribute('data-built','1');
+  svg.addEventListener('pointerdown',fcbTap);
+}
+// px (viewBox units) -> dart, or null if off the board
+function fcbHit(x,y){
+  var dx=x-FCB_C,dy=y-FCB_C,r=Math.sqrt(dx*dx+dy*dy)/FCB_S;
+  if(r>FCB_R.dOut+4)return null;
+  if(r<=FCB_R.bull)return {label:'Bull',v:50,seg:25,m:2,dbl:true};
+  if(r<=FCB_R.outer)return {label:'25',v:25,seg:25,m:1,dbl:false};
+  var ang=(Math.atan2(dx,-dy)*180/Math.PI+360+9)%360;
+  var n=FCB_ORDER[Math.floor(ang/18)%20];
+  if(r<=FCB_R.tIn)return {label:'S'+n,v:n,seg:n,m:1,dbl:false};
+  if(r<=FCB_R.tOut)return {label:'T'+n,v:n*3,seg:n,m:3,dbl:false};
+  if(r<=FCB_R.dIn)return {label:'S'+n,v:n,seg:n,m:1,dbl:false};
+  return {label:'D'+n,v:n*2,seg:n,m:2,dbl:true};
+}
+function fcbRemaining(){
+  var rem=gs.scores[gs.currentPlayer];
+  FCB.darts.forEach(function(d){rem-=d.v;});
+  return rem;
+}
+// has this visit ended (checkout, bust or three darts)?
+function fcbDone(){
+  if(FCB.darts.length>=3)return true;
+  if(!FCB.darts.length)return false;
+  var rem=fcbRemaining(),last=FCB.darts[FCB.darts.length-1];
+  if(rem<0)return true;
+  if(gs.doubleFinish){if(rem===1)return true;if(rem===0)return true;}
+  else if(rem===0)return true;
+  return false;
+}
+function fcbTap(ev){
+  if(!FCB.open)return;
+  ev.preventDefault();
+  var svg=document.getElementById('board-svg');
+  var pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;
+  var p=pt.matrixTransform(svg.getScreenCTM().inverse());
+  var d=fcbHit(p.x,p.y);
+  if(!d)return;
+  fcbAdd(d,p.x,p.y);
+}
+function fcbMiss(){fcbAdd({label:'Miss',v:0,seg:0,m:0,dbl:false},null,null);}
+function fcbAdd(d,x,y){
+  if(fcbDone()){fcbMsg('That visit is complete. Submit it, or undo a dart.');return;}
+  d.x=x;d.y=y;
+  FCB.darts.push(d);
+  fcbSync();
+}
+function fcbUndoDart(){
+  if(!FCB.darts.length)return;
+  FCB.darts.pop();
+  fcbSync();
+}
+function fcbClear(){FCB.darts=[];fcbSync();}
+function fcbMsg(m){var e=document.getElementById('board-msg');if(e)e.textContent=m||'';}
+// push the darts into the normal score box so Submit/bust/double-check all work as usual
+function fcbSync(){
+  var total=FCB.darts.reduce(function(s,d){return s+d.v;},0);
+  gs.inputVal=FCB.darts.length?String(total):'';
+  gs.pendingDarts=FCB.darts.length?FCB.darts.map(function(d){return {label:d.label,v:d.v,seg:d.seg,m:d.m,dbl:d.dbl};}):null;
+  var inp=document.getElementById('score-input');
+  if(inp){inp.value=gs.inputVal;updateInputDisplay();}
+  // dots on the board
+  var g=document.getElementById('board-darts');
+  if(g){
+    g.innerHTML=FCB.darts.map(function(d,i){
+      if(d.x==null)return '';
+      return '<circle cx="'+d.x.toFixed(1)+'" cy="'+d.y.toFixed(1)+'" r="9" fill="#f2cf4a" stroke="#000" stroke-width="1.5"/><text x="'+d.x.toFixed(1)+'" y="'+(d.y+4).toFixed(1)+'" text-anchor="middle" font-size="12" font-weight="800" fill="#000">'+(i+1)+'</text>';
+    }).join('');
+  }
+  var chips=document.getElementById('board-chips');
+  if(chips){
+    var c='';
+    for(var i=0;i<3;i++){
+      var d=FCB.darts[i];
+      c+='<span class="bd-chip'+(d?' on':'')+'">'+(d?d.label+(d.v!==d.seg&&d.m>1?' ('+d.v+')':''):'–')+'</span>';
+    }
+    chips.innerHTML=c;
+  }
+  var tt=document.getElementById('board-total');
+  var msg='';
+  if(FCB.darts.length){
+    var rem=fcbRemaining();
+    if(rem<0||(gs.doubleFinish&&rem===1))msg='Bust: '+total+' is too many';
+    else if(rem===0){
+      var last=FCB.darts[FCB.darts.length-1];
+      msg=(gs.doubleFinish&&!last.dbl)?'Bust: you must finish on a double':'Checkout! '+total;
+    }
+    else msg=total+' scored · leaves '+rem;
+  }
+  if(tt)tt.textContent=msg||'Tap where each dart landed';
+  var done=fcbDone();
+  var sb2=document.getElementById('board-submit');
+  if(sb2){sb2.disabled=!FCB.darts.length;}
+}
+function fcbSubmit(){
+  if(!FCB.darts.length)return;
+  submitScore();
+}
+// called after a visit is recorded or on a new turn: forget the board darts
+function fcbReset(){
+  FCB.darts=[];
+  var g=document.getElementById('board-darts');if(g)g.innerHTML='';
+  var chips=document.getElementById('board-chips');
+  if(chips)chips.innerHTML='<span class="bd-chip">–</span><span class="bd-chip">–</span><span class="bd-chip">–</span>';
+  var tt=document.getElementById('board-total');if(tt)tt.textContent='Tap where each dart landed';
+  var sb2=document.getElementById('board-submit');if(sb2)sb2.disabled=true;
+  fcbMsg('');
+}
+function fcbToggle(){
+  FCB.open=!FCB.open;
+  var panel=document.getElementById('board-panel'),np=document.getElementById('numpad'),btn=document.getElementById('board-btn');
+  if(FCB.open){fcbBuild();fcbReset();gs.inputVal='';var inp=document.getElementById('score-input');if(inp)inp.value='';}
+  if(panel)panel.style.display=FCB.open?'block':'none';
+  if(np)np.style.display=FCB.open?'none':'';
+  if(btn){btn.setAttribute('aria-pressed',FCB.open?'true':'false');btn.textContent=FCB.open?'⌨ Use keypad':'🎯 Tap board';}
+  try{localStorage.setItem('fc_board_mode',FCB.open?'1':'0');}catch(e){}
+}
+function fcbInit(){
+  try{if(localStorage.getItem('fc_board_mode')==='1'&&!FCB.open)fcbToggle();}catch(e){}
+}
+document.addEventListener('DOMContentLoaded',fcbInit);
+
 function submitScore(){
   var val=parseInt(gs.inputVal);
   if(isNaN(val)||val<0||val>180){toast('Enter a valid score (0-180)',true);return;}
@@ -1392,6 +1816,7 @@ function submitScore(){
 }
 
 function showDoubleCheck(val,remaining){
+  if(gs.pendingDarts&&gs.pendingDarts.length){var ld=gs.pendingDarts[gs.pendingDarts.length-1];confirmDouble(!!ld.dbl);return;}
   // Show confirm dialog for double finish
   document.getElementById('double-check-score').textContent=val;
   document.getElementById('double-check').style.display='flex';
@@ -1416,6 +1841,7 @@ function confirmDouble(wasDouble){
 function recordScore(val,remaining){
   if(val===180&&typeof fx180==='function')fx180();
   var visit={player:gs.currentPlayer,scored:val,leg:gs.currentLeg};
+  if(gs.pendingDarts){visit.darts=gs.pendingDarts;gs.pendingDarts=null;}
   gs.all.push(visit);
   gs.history.push({player:gs.currentPlayer,prevScore:remaining,scored:val,visit:visit});
   gs.scores[gs.currentPlayer]-=val;
@@ -1425,7 +1851,7 @@ function recordScore(val,remaining){
   speak(val+'. '+gs.scores[gs.currentPlayer]+' remaining.');
 }
 
-function logBust(){gs.all.push({player:gs.currentPlayer,scored:0,bust:true,leg:gs.currentLeg});}
+function logBust(){var v={player:gs.currentPlayer,scored:0,bust:true,leg:gs.currentLeg};if(gs.pendingDarts){v.darts=gs.pendingDarts;gs.pendingDarts=null;}gs.all.push(v);}
 function advancePlayer(){
   gs.currentPlayer=(gs.currentPlayer+1)%gs.players.length;
   renderGame();
@@ -1532,6 +1958,8 @@ function fcX01Meta(winner){
       return Math.max.apply(null,o.concat([0]))>l.scores[me];
     });
     var total=mine.reduce(function(a,h){return a+(h.scored||0);},0);
+    var dartSeg={},dartN=0;
+    mine.forEach(function(h){if(h.darts)h.darts.forEach(function(d){dartSeg[d.label]=(dartSeg[d.label]||0)+1;dartN++;});});
     var bestOut=0,nine=0,legsSeen={};
     mine.forEach(function(h){
       if(h.out){
@@ -1546,7 +1974,8 @@ function fcX01Meta(winner){
       whitewash:won&&gs.legsToWin>=2&&oppMax===0,
       comeback:won&&behind,
       visits:mine.length,avg:mine.length?Math.floor(total/mine.length):0,
-      bestCheckout:bestOut,nineDarters:nine
+      bestCheckout:bestOut,nineDarters:nine,
+      darts:dartN?{n:dartN,seg:dartSeg}:null
     };
   }catch(e){return null;}
 }
@@ -1560,6 +1989,7 @@ function x01Stats(p){
 }
 // ── Render ─────────────────────────────────────────────────────────────────────
 function renderGame(){
+  if(typeof fcbReset==='function'){try{fcbReset();}catch(e){}}
   document.getElementById('game-sub').textContent='Leg '+gs.currentLeg+' of '+gs.bestOf;
   // Player cards
   var row=document.getElementById('players-row');
@@ -3220,6 +3650,6 @@ window.hiMatcher=new RegExpMatcher({
   ...englishRecommendedTransformers
 });
 </script>
-<div style="position:fixed;bottom:6px;right:8px;font-size:.65rem;color:#4a5a4a;opacity:.6;z-index:999;pointer-events:none">v-games-badges</div>
+<div style="position:fixed;bottom:6px;right:8px;font-size:.65rem;color:#4a5a4a;opacity:.6;z-index:999;pointer-events:none">v-voice-board</div>
 </body>
 </html>
