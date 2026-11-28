@@ -285,6 +285,7 @@ main{max-width:960px;margin:0 auto;padding:1.5rem 1rem 4rem}
     <button class="tab active" id="tab-leagues" onclick="showTab('leagues')">Leagues</button>
     <button class="tab" id="tab-create" onclick="showTab('create')">Create League</button>
     <button class="tab" id="tab-fixtures" onclick="showTab('fixtures')">Fixtures</button>
+    <button class="tab" id="tab-cup" onclick="showTab('cup')">🏆 Cup</button>
     <button class="tab" id="tab-notices" onclick="showTab('notices')">📢 Notices</button>
     <button class="tab" id="tab-enquiries" onclick="showTab('enquiries')">✉️ Enquiries <span id="enq-badge" style="display:none;background:var(--amber);color:#000;border-radius:10px;padding:0 6px;font-size:.7rem;margin-left:3px"></span></button>
   </div>
@@ -293,6 +294,16 @@ main{max-width:960px;margin:0 auto;padding:1.5rem 1rem 4rem}
        logged-in league body's own league in league-scoped mode) -->
   <div id="panel-leagues" class="panel active">
     <div id="leagues-list"><div class="lh"><span class="spin"></span> Loading leagues…</div></div>
+  </div>
+
+  <!-- CUP PANEL -->
+  <div id="panel-cup" class="panel">
+    <div class="card">
+      <h2>Knockout Cup</h2>
+      <p style="font-size:.82rem;color:var(--dim);margin-bottom:.75rem;line-height:1.5">Run a team knockout alongside your league. Every team enters, the draw is random, and the bracket appears on your public league page. The cup has its own rules, separate from the league.</p>
+      <div class="field"><label>League</label><select id="cup-league" onchange="loadCups()"><option value="">— Select league —</option></select></div>
+    </div>
+    <div id="cup-body"><div class="nh">Select a league to set up its knockout cup</div></div>
   </div>
 
   <!-- ENQUIRIES PANEL -->
@@ -892,13 +903,14 @@ async function sbPatch(table,filter,body){
 
 function showTab(name){
   document.querySelectorAll('.tab').forEach(function(t,i){
-    t.classList.toggle('active',['leagues','create','fixtures','notices','enquiries'][i]===name);
+    t.classList.toggle('active',['leagues','create','fixtures','cup','notices','enquiries'][i]===name);
   });
   document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
   document.getElementById('panel-'+name).classList.add('active');
   if(name==='leagues')loadLeagues();
   if(name==='create'&&!wiz.id)wizReset();
   if(name==='fixtures')populateFixtureLeagueDropdowns();
+  if(name==='cup')populateCupLeagues();
   if(name==='notices')populateNoticeDropdowns();
   if(name==='enquiries')populateEnquiryLeagues();
 }
@@ -2741,6 +2753,178 @@ async function deleteNotice(id){
     loadNoticeList();
   }catch(e){toast('Error: '+e.message,true);}
 }
+
+// ===== KNOCKOUT CUP =====
+var CUP_TB={decider:'A deciding game is played if the tie finishes level',sudden_death:'Level ties are settled by a sudden-death leg',admin:'Level ties are settled by the league organiser'};
+async function populateCupLeagues(){
+  try{
+    var leagues=await sb('leagues?order=name.asc&select=id,name'+leagueScope());
+    var sel=document.getElementById('cup-league');var cur=sel.value;
+    sel.innerHTML='<option value="">— Select league —</option>'+leagues.map(function(l){return '<option value="'+l.id+'">'+esc(l.name)+'</option>';}).join('');
+    if(cur&&leagues.some(function(l){return l.id===cur;}))sel.value=cur;
+    else if(leagues.length===1)sel.value=leagues[0].id;
+    loadCups();
+  }catch(e){toast('Error loading leagues: '+e.message,true);}
+}
+function cupOpt(v,cur,label){return '<option value="'+v+'"'+(String(cur)===String(v)?' selected':'')+'>'+label+'</option>';}
+function cupRulesForm(p,c){
+  c=c||{};
+  var n=function(v,d){return v==null?d:v;};
+    return '<div class="grid">'
+   +'<div class="field"><label>Singles games per tie</label><input type="number" id="'+p+'-sing" min="0" max="12" value="'+n(c.num_singles,6)+'"></div>'
+   +'<div class="field"><label>Doubles games per tie</label><input type="number" id="'+p+'-doub" min="0" max="6" value="'+n(c.num_doubles,3)+'"></div>'
+   +'<div class="field" style="grid-column:1/-1"><label>Tie is won by the first team to win this many games (leave empty to play all games)</label><input type="number" id="'+p+'-gtw" min="0" max="24" value="'+(c.games_to_win===undefined?5:(c.games_to_win==null?'':c.games_to_win))+'"></div>'
+   +'</div>'
+   +'<div class="field"><label>If the score is ever level (only matters if all games are played)</label><select id="'+p+'-tb">'
+     +Object.keys(CUP_TB).map(function(k){return cupOpt(k,c.tiebreak||'decider',CUP_TB[k]);}).join('')+'</select></div>'
+   +'<div class="field"><label>Extra cup rules (shown to everyone)</label><textarea id="'+p+'-txt" rows="4" maxlength="2000" placeholder="e.g. Teams must have 4 players. Ties to be played by the date shown. Away team contacts the home captain to arrange." style="background:var(--bg);border:1px solid var(--blue);border-radius:4px;color:var(--text);font-family:Barlow,sans-serif;font-size:.9rem;padding:.45rem .6rem;width:100%">'+esc(c.rules_text||'')+'</textarea></div>';
+}
+function cupReadRules(p){
+  var g=function(s){return document.getElementById(p+'-'+s).value;};
+  return {num_singles:parseInt(g('sing'),10)||0,num_doubles:parseInt(g('doub'),10)||0,games_to_win:parseInt(g('gtw'),10)||0,
+    tiebreak:g('tb'),rules_text:g('txt')};
+}
+function cupRoundName(r,R){
+  var d=R-r;
+  if(d===0)return 'Final';
+  if(d===1)return 'Semi-finals';
+  if(d===2)return 'Quarter-finals';
+  return 'Round of '+Math.pow(2,d+1);
+}
+function cupRulesSummary(c){
+  var parts=[];
+  if(c.num_singles)parts.push(c.num_singles+' singles');
+  if(c.num_doubles)parts.push(c.num_doubles+' doubles');
+  return parts.join(' + ')+'. '+(c.games_to_win?'The first team to win '+c.games_to_win+' games wins the tie.':(CUP_TB[c.tiebreak]||''))+(c.games_to_win?'':'.');
+}
+async function loadCups(){
+  var leagueId=document.getElementById('cup-league').value;
+  var body=document.getElementById('cup-body');
+  if(!leagueId){body.innerHTML='<div class="nh">Select a league to set up its knockout cup</div>';return;}
+  body.innerHTML='<div class="lh"><span class="spin"></span> Loading…</div>';
+  try{
+    var cups=[];
+    try{ cups=await sb('league_cups?league_id=eq.'+leagueId+'&order=season.desc,created_at.asc&select=*')||[]; }
+    catch(e){ body.innerHTML='<div class="nh">The knockout cup tables are not set up yet. Run 19_knockout_cup.sql in Supabase first.</div>'; return; }
+    var teams=await sb('teams?league_id=eq.'+leagueId+'&select=id,team_name')||[];
+    var tm={};teams.forEach(function(t){tm[t.id]=t.team_name;});
+    var lg=(await sb('leagues?id=eq.'+leagueId+'&select=name,current_season'))[0]||{};
+    var ties=[];
+    if(cups.length){ties=await sb('league_cup_ties?cup_id=in.('+cups.map(function(c){return c.id;}).join(',')+')&order=round.asc,slot.asc&select=*')||[];}
+    var html='';
+    cups.forEach(function(c){html+=cupCardHtml(c,ties.filter(function(t){return t.cup_id===c.id;}),tm);});
+    var hasCurrent=cups.some(function(c){return c.season===(lg.current_season||1);});
+    html+='<div class="card" style="margin-top:1rem"><h2>'+(cups.length?'Add Another Cup':'Create a Knockout Cup')+'</h2>'
+      +'<p style="font-size:.82rem;color:var(--dim);margin-bottom:.75rem;line-height:1.5">All '+teams.length+' team'+(teams.length===1?'':'s')+' in this league enter. The draw is random'+(teams.length>2?', with byes given automatically if the number of teams is not 2, 4, 8, 16…':'')+'. Each round is a single tie. These rules apply to the cup only and do not change your league settings.</p>'
+      +'<div class="field"><label>Cup name</label><input type="text" id="cup-new-name" maxlength="80" value="'+esc((lg.name||'League')+' Knockout Cup')+'"></div>'
+      +cupRulesForm('cn',null)
+      +'<button class="btn-admin" onclick="cupCreate()">Draw the Cup</button></div>';
+    body.innerHTML=html;
+    cups.forEach(function(c){cupLevelInit(ties.filter(function(t){return t.cup_id===c.id;}));});
+  }catch(e){body.innerHTML='<div class="nh">Could not load: '+esc(e.message)+'</div>';}
+}
+function cupCardHtml(c,ties,tm){
+  var R=ties.reduce(function(m,t){return Math.max(m,t.round);},1);
+  var played=ties.filter(function(t){return t.played&&!t.is_bye;}).length;
+  var fin=ties.filter(function(t){return t.round===R;})[0];
+  var champ=fin&&fin.winner_team_id?tm[fin.winner_team_id]:null;
+  var tN=new Date(),today=tN.getFullYear()+'-'+String(tN.getMonth()+1).padStart(2,'0')+'-'+String(tN.getDate()).padStart(2,'0');
+  var h='<div class="card" style="margin-bottom:1rem"><h2>🏆 '+esc(c.name)+' <span style="color:var(--dim);font-weight:400;letter-spacing:.05em">· Season '+c.season+'</span></h2>';
+  if(champ)h+='<div style="background:#1a2a1e;border:1px solid var(--green);border-radius:6px;padding:.6rem .9rem;margin-bottom:.9rem;font-weight:700;color:var(--gl)">🏆 Cup winners: '+esc(champ)+'</div>';
+  h+='<div style="font-size:.82rem;color:var(--dim);line-height:1.5;margin-bottom:.75rem">'+esc(cupRulesSummary(c))+(c.rules_text?'<br>'+esc(c.rules_text).replace(/\n/g,'<br>'):'')+'</div>';
+  for(var r=1;r<=R;r++){
+    var rt=ties.filter(function(t){return t.round===r;});
+    h+='<div style="font-family:\'Barlow Condensed\',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:.9rem 0 .4rem">'+cupRoundName(r,R)+'</div>';
+    rt.forEach(function(t){
+      var hn=t.home_team_id?esc(tm[t.home_team_id]||'?'):'<span style="color:var(--dim)">To be decided</span>';
+      var an=t.away_team_id?esc(tm[t.away_team_id]||'?'):'<span style="color:var(--dim)">To be decided</span>';
+      if(t.is_bye){
+        h+='<div style="display:flex;gap:.75rem;align-items:center;padding:.55rem .75rem;background:var(--bg);border:1px dashed var(--border);border-radius:5px;margin-bottom:.4rem"><div style="flex:1;font-weight:600;color:var(--dim)">'+hn+' <span style="font-weight:400">— bye, goes straight through</span></div><div style="font-size:.75rem;padding:2px 8px;border-radius:3px;border:1px solid var(--amber);color:var(--amber)">Bye</div></div>';
+        return;
+      }
+      var ready=t.home_team_id&&t.away_team_id;
+      var needs=ready&&!t.played&&t.fixture_date&&t.fixture_date<today;
+      var chip=t.played?'<span style="font-size:.75rem;padding:2px 8px;border-radius:3px;background:#1a2a1e;color:var(--gl);border:1px solid var(--green)">✓ Played</span>'
+        :(needs?'<span style="font-size:.75rem;padding:2px 8px;border-radius:3px;background:#3a2c08;color:var(--amber);border:1px solid var(--amber);font-weight:700">Needs score</span>'
+        :'<span style="font-size:.75rem;padding:2px 8px;border-radius:3px;background:var(--s3);color:var(--dim)">'+(ready?'To play':'Waiting')+'</span>');
+      h+='<div style="padding:.6rem .75rem;background:'+(needs?'#241f10':'var(--bg)')+';border:1px solid '+(needs?'var(--amber)':'var(--border)')+';border-left:4px solid '+(t.played?'var(--green)':(needs?'var(--amber)':'var(--border)'))+';border-radius:5px;margin-bottom:.4rem">'
+        +'<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">'
+        +'<div style="flex:1;min-width:180px;font-weight:600">'+hn+' <span style="color:var(--dim);font-weight:400">vs</span> '+an+'</div>'+chip+'</div>'
+        +'<div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.5rem">'
+        +'<input type="date" value="'+(t.fixture_date||'')+'" onchange="cupSetDate(\''+t.id+'\',this.value)" style="background:var(--bg);border:1px solid var(--blue);border-radius:4px;color:var(--text);padding:.3rem .4rem;font-size:.82rem" title="Date to be played by">';
+      if(ready){
+        h+='<span style="display:inline-flex;gap:.4rem;align-items:center;white-space:nowrap"><span style="font-size:.78rem;color:var(--dim)">Score</span>'
+          +'<input type="number" min="0" id="cs-h-'+t.id+'" value="'+(t.home_score==null?'':t.home_score)+'" oninput="cupLevel(\''+t.id+'\')" style="width:56px;background:var(--bg);border:1px solid var(--blue);border-radius:4px;color:var(--text);padding:.3rem;text-align:center">'
+          +'<span style="color:var(--dim)">–</span>'
+          +'<input type="number" min="0" id="cs-a-'+t.id+'" value="'+(t.away_score==null?'':t.away_score)+'" oninput="cupLevel(\''+t.id+'\')" style="width:56px;background:var(--bg);border:1px solid var(--blue);border-radius:4px;color:var(--text);padding:.3rem;text-align:center"></span>'
+          +(c.games_to_win?'':'<select id="cs-w-'+t.id+'" style="display:none;background:var(--bg);border:1px solid var(--amber);border-radius:4px;color:var(--text);padding:.3rem;font-size:.82rem" title="Level on games: who won the tie?"><option value="">Who won the tie?</option><option value="'+t.home_team_id+'"'+(t.winner_team_id===t.home_team_id?' selected':'')+'>'+esc(tm[t.home_team_id]||'Home')+'</option><option value="'+t.away_team_id+'"'+(t.winner_team_id===t.away_team_id?' selected':'')+'>'+esc(tm[t.away_team_id]||'Away')+'</option></select>')
+          +'<button class="btn-admin" style="padding:.3rem .9rem;font-size:.8rem" onclick="cupSaveResult(\''+t.id+'\')">'+(t.played?'Update':'Save score')+'</button>'
+          +(t.played?'<button style="background:none;border:1px solid var(--border);border-radius:4px;color:var(--dim);font-size:.72rem;padding:3px 8px;cursor:pointer" onclick="cupClear(\''+t.id+'\')">Clear</button>':'');
+      }
+      h+='</div></div>';
+    });
+  }
+  h+='<details style="margin-top:1rem"><summary style="cursor:pointer;color:#8ac4ff;font-size:.88rem">Edit cup name and rules</summary><div style="margin-top:.75rem"><div class="field"><label>Cup name</label><input type="text" id="ce-'+c.id+'-name" maxlength="80" value="'+esc(c.name)+'"></div>'+cupRulesForm('ce-'+c.id,c)+'<button class="btn-admin" onclick="cupSaveRules(\''+c.id+'\')">Save rules</button></div></details>';
+  h+='<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem">'
+    +(played===0?'<button class="btn-admin" style="background:none" onclick="cupRedraw(\''+c.id+'\')">🎲 Redraw</button>':'')
+    +'<button style="background:none;border:1px solid var(--red);border-radius:6px;color:#e07a6e;font-size:.8rem;padding:.4rem 1rem;cursor:pointer" onclick="cupDelete(\''+c.id+'\')">Delete cup</button></div>';
+  return h+'</div>';
+}
+function cupLevel(id){
+  var h=document.getElementById('cs-h-'+id),a=document.getElementById('cs-a-'+id),w=document.getElementById('cs-w-'+id);
+  if(!h||!a||!w)return;
+  var level=h.value!==''&&a.value!==''&&parseInt(h.value,10)===parseInt(a.value,10);
+  w.style.display=level?'':'none';
+}
+function cupLevelInit(ties){ties.forEach(function(t){cupLevel(t.id);});}
+async function cupRpc(name,args){
+  var leagueId=document.getElementById('cup-league').value;
+  args.p_token=await tokenForLeague(leagueId);
+  return sb('rpc/'+name,{method:'POST',body:JSON.stringify(args)});
+}
+async function cupCreate(){
+  var name=document.getElementById('cup-new-name').value.trim();
+  if(!name){toast('Please give the cup a name',true);return;}
+  try{
+    await cupRpc('admin_cup_create',{p_name:name,p_rules:cupReadRules('cn')});
+    toast('Cup drawn');loadCups();
+  }catch(e){toast('Error: '+e.message,true);}
+}
+async function cupSaveRules(id){
+  try{
+    await cupRpc('admin_cup_update_rules',{p_cup_id:id,p_name:document.getElementById('ce-'+id+'-name').value,p_rules:cupReadRules('ce-'+id)});
+    toast('Rules saved');loadCups();
+  }catch(e){toast('Error: '+e.message,true);}
+}
+async function cupSetDate(id,val){
+  try{ await cupRpc('admin_cup_set_date',{p_tie_id:id,p_date:val||null}); toast('Date saved'); }
+  catch(e){toast('Error: '+e.message,true);}
+}
+async function cupSaveResult(id){
+  var h=document.getElementById('cs-h-'+id).value,a=document.getElementById('cs-a-'+id).value,we=document.getElementById('cs-w-'+id),w=we?we.value:'';
+  if(h===''||a===''){toast('Enter both scores',true);return;}
+  if(parseInt(h,10)===parseInt(a,10)&&!w){toast('Scores are level: choose who won the tie',true);return;}
+  try{
+    await cupRpc('admin_cup_set_result',{p_tie_id:id,p_home:parseInt(h,10),p_away:parseInt(a,10),p_winner:parseInt(h,10)===parseInt(a,10)?w:null});
+    toast('Score saved');loadCups();
+  }catch(e){toast('Error: '+e.message,true);}
+}
+async function cupClear(id){
+  if(!confirm('Clear this result?'))return;
+  try{ await cupRpc('admin_cup_clear_result',{p_tie_id:id}); toast('Result cleared'); loadCups(); }
+  catch(e){toast('Error: '+e.message,true);}
+}
+async function cupRedraw(id){
+  if(!confirm('Redraw the cup? The current draw will be replaced.'))return;
+  try{ await cupRpc('admin_cup_redraw',{p_cup_id:id}); toast('Cup redrawn'); loadCups(); }
+  catch(e){toast('Error: '+e.message,true);}
+}
+async function cupDelete(id){
+  if(!confirm('Delete this cup and all its results? This cannot be undone.'))return;
+  try{ await cupRpc('admin_cup_delete',{p_cup_id:id}); toast('Cup deleted'); loadCups(); }
+  catch(e){toast('Error: '+e.message,true);}
+}
+// ===== END KNOCKOUT CUP =====
 
 function toast(msg,isErr){
   var t=document.getElementById('toast');
