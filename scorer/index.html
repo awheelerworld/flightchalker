@@ -401,6 +401,50 @@ html[data-skin="dartboard"] .checkout-route{color:#f4ead2}
 html[data-skin="dartboard"] .halveit-current{background:#0c2a18}
 html[data-skin="dartboard"] .halveit-done{background:#141414}
 html[data-skin="dartboard"] .killer-badge{background:#101010;color:#e0243a;border-color:#e0243a}
+/* ── Custom colours: the Neon rules driven by the player's own palette (--cu-* set by JS) ── */
+html[data-skin="custom"]{--bg:var(--cu-bg);--s2:var(--cu-s2);--s3:var(--cu-s3);--border:var(--cu-border);--text:var(--cu-text);--dim:var(--cu-dim);--green:var(--cu-a2);--gl:var(--cu-a2);--amber:var(--cu-a1);--red:var(--cu-red);--surface:var(--cu-s2)}
+html[data-skin="custom"] .theme-toggle{visibility:hidden !important}
+html[data-skin="custom"] .hdr{background:var(--cu-s2);border-bottom:2px solid var(--cu-a1);box-shadow:0 1px 0 0 var(--cu-a1)}
+html[data-skin="custom"] .hdr-logo span,html[data-skin="custom"] .setup-title,html[data-skin="custom"] #rules-modal h2{color:var(--cu-a1)}
+html[data-skin="custom"] .hdr-sub,html[data-skin="custom"] .setup-section h3{color:var(--cu-a2)}
+html[data-skin="custom"] .hbtn{color:var(--cu-text);border-color:var(--cu-dim)}
+html[data-skin="custom"] .score-btn.sel{background:var(--cu-win);border-color:var(--cu-a2);color:var(--cu-a2)}
+html[data-skin="custom"] .score-btn{background:var(--cu-s3);border-color:var(--cu-border);color:var(--cu-text)}
+html[data-skin="custom"] .score-btn.sel{background:var(--cu-win);border-color:var(--cu-a2);color:var(--cu-a2)}
+html[data-skin="custom"] .toggle.on{background:var(--cu-a2)}
+html[data-skin="custom"] .btn-start,html[data-skin="custom"] .btn-next,html[data-skin="custom"] .btn-again,html[data-skin="custom"] .throw-add{background:var(--cu-a1) !important;color:var(--cu-bg) !important}
+html[data-skin="custom"] .btn-bust{background:var(--cu-red) !important;color:var(--cu-bg) !important;border:1px solid var(--cu-red) !important}
+html[data-skin="custom"] .btn-undo{background:transparent;color:var(--cu-a2);border:1px solid var(--cu-a2)}
+html[data-skin="custom"] .np-btn,html[data-skin="custom"] .np{background:var(--cu-s3);color:var(--cu-text);border:1px solid var(--cu-border);}
+html[data-skin="custom"] .np-btn.special,html[data-skin="custom"] .np.sp{background:var(--cu-win);color:var(--cu-a2);border-color:var(--cu-a2)}
+html[data-skin="custom"] .np-btn.del-btn,html[data-skin="custom"] .np.dl{background:var(--cu-warnbg);color:var(--cu-red);border-color:var(--cu-red)}
+html[data-skin="custom"] .np-btn:active,html[data-skin="custom"] .np-btn:hover,html[data-skin="custom"] .np:active{filter:brightness(.88)}
+html[data-skin="custom"] .np-btn:active,html[data-skin="custom"] .np:active{transform:scale(.97)}
+html[data-skin="custom"] .pc-score,html[data-skin="custom"] .np,html[data-skin="custom"] .np-btn,html[data-skin="custom"] .display-input,html[data-skin="custom"] .throw-input,html[data-skin="custom"] #score-input{font-family:var(--fc-head) !important}
+html[data-skin="custom"] #score-input,html[data-skin="custom"] .display-input,html[data-skin="custom"] .throw-input{background:var(--cu-input) !important;border-color:var(--cu-a2) !important;color:var(--cu-a2) !important}
+html[data-skin="custom"] .player-card{background:var(--cu-s2);border-color:var(--cu-border)}
+html[data-skin="custom"] .player-card.active-player,html[data-skin="custom"] .killer-card.active-player{background:var(--cu-s2);border-color:var(--cu-a1);}
+html[data-skin="custom"] .player-card.active-player .pc-name,html[data-skin="custom"] .player-card.active-player .pc-legs,html[data-skin="custom"] .player-card.active-player .pc-stats,html[data-skin="custom"] .player-card.active-player .pc-stats b,html[data-skin="custom"] .player-card.active-player .pc-turn,html[data-skin="custom"] .player-card.active-player .pc-checkout{color:var(--cu-dim)}
+html[data-skin="custom"] .player-card.active-player .pc-score{color:var(--cu-a1)}
+html[data-skin="custom"] .player-card.active-player .pc-score.finishing{color:var(--cu-a2)}
+html[data-skin="custom"] .player-card.active-player .pc-score.danger{color:var(--cu-red)}
+html[data-skin="custom"] .player-card.winner{background:var(--cu-win);border-color:var(--cu-a2)}
+html[data-skin="custom"] .killer-card.active-player .killer-name,html[data-skin="custom"] .killer-card.active-player .killer-double{color:var(--cu-dim)}
+html[data-skin="custom"] .checkout-box{background:var(--cu-win);border-color:var(--cu-a2)}
+html[data-skin="custom"] .checkout-title{color:var(--cu-a2)}
+html[data-skin="custom"] .checkout-route{color:var(--cu-a1)}
+html[data-skin="custom"] .halveit-current{background:var(--cu-win)}
+html[data-skin="custom"] .halveit-done{background:var(--cu-bg)}
+html[data-skin="custom"] .killer-badge{background:var(--cu-bg);color:var(--cu-red);border-color:var(--cu-red)}
+.cu-panel{margin-top:.7rem;padding:.8rem;background:var(--s3);border:1px solid var(--border);border-radius:8px}
+.cu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+.cu-grid label{display:flex;flex-direction:column;gap:.25rem;font-size:.78rem;color:var(--dim)}
+.cu-grid input[type=color]{width:100%;height:46px;padding:2px;background:var(--bg);border:1px solid var(--border);border-radius:6px;cursor:pointer}
+.cu-presets{display:flex;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .7rem}
+.cu-presets button{min-height:40px;padding:.3rem .7rem;border-radius:6px;background:var(--bg);border:1px solid var(--border);color:var(--text);font-size:.8rem;cursor:pointer}
+.cu-checks{font-size:.78rem;line-height:1.5;margin-top:.6rem;color:var(--dim)}
+.cu-checks .bad{color:#ff8a80}
+.cu-checks .ok{color:#7ee2a0}
 .skin-dots{display:flex;gap:4px;justify-content:center;margin-top:5px}
 .skin-dots i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.35)}
 /* Live X01 player stats: tablet landscape only, so the phone layout is untouched. */
@@ -464,7 +508,7 @@ html[data-skin="dartboard"] .killer-badge{background:#101010;color:#e0243a;borde
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="/fc-theme.css">
-<script>try{var _s=localStorage.getItem('fc_skin');if(_s==='neon'||_s==='arcade'||_s==='dartboard')document.documentElement.setAttribute('data-skin',_s);}catch(e){}</script>
+<script>try{var _s=localStorage.getItem('fc_skin');if(_s==='neon'||_s==='arcade'||_s==='dartboard')document.documentElement.setAttribute('data-skin',_s);if(_s==='custom'){var _v=JSON.parse(localStorage.getItem('fc_skin_custom_vars')||'null');if(_v){for(var _k in _v)document.documentElement.style.setProperty(_k,_v[_k]);document.documentElement.setAttribute('data-skin','custom');}}}catch(e){}</script>
 </head>
 <body>
 
@@ -497,6 +541,21 @@ html[data-skin="dartboard"] .killer-badge{background:#101010;color:#e0243a;borde
         <button class="score-btn" data-skin="neon" onclick="setSkin('neon')">Neon <span class="skin-lock" style="display:none">🔒</span><span class="skin-dots"><i style="background:#0a0f24"></i><i style="background:#c6ff3d"></i><i style="background:#ff4f9a"></i></span></button>
         <button class="score-btn" data-skin="arcade" onclick="setSkin('arcade')">Arcade <span class="skin-lock" style="display:none">🔒</span><span class="skin-dots"><i style="background:#1c0b3a"></i><i style="background:#ff8a1f"></i><i style="background:#ffd23f"></i></span></button>
         <button class="score-btn" data-skin="dartboard" onclick="setSkin('dartboard')">Dartboard <span class="skin-lock" style="display:none">🔒</span><span class="skin-dots"><i style="background:#101010"></i><i style="background:#e0243a"></i><i style="background:#1fa05a"></i></span></button>
+        <button class="score-btn" data-skin="custom" onclick="setSkin('custom')">Custom <span class="skin-lock" style="display:none">🔒</span><span class="skin-dots" id="cu-dots"><i style="background:#0a0f24"></i><i style="background:#c6ff3d"></i><i style="background:#35e0ff"></i></span></button>
+      </div>
+      <div class="cu-panel" id="cu-panel" style="display:none">
+        <div style="font-size:.85rem;font-weight:700;margin-bottom:.3rem">Make your own colours</div>
+        <div style="font-size:.78rem;color:var(--dim);margin-bottom:.5rem;line-height:1.4">Start from a palette, then tap any colour to change it. Changes show straight away and are remembered on this device.</div>
+        <div class="cu-presets" id="cu-presets"></div>
+        <div class="cu-grid">
+          <label>Background<input type="color" id="cu-bg" oninput="cuChange()"></label>
+          <label>Panels and cards<input type="color" id="cu-panel-c" oninput="cuChange()"></label>
+          <label>Main accent (buttons, active player)<input type="color" id="cu-a1" oninput="cuChange()"></label>
+          <label>Second accent (scores)<input type="color" id="cu-a2" oninput="cuChange()"></label>
+          <label>Text<input type="color" id="cu-text" oninput="cuChange()"></label>
+          <label>Warning (bust, delete)<input type="color" id="cu-red" oninput="cuChange()"></label>
+        </div>
+        <div class="cu-checks" id="cu-checks" role="status" aria-live="polite"></div>
       </div>
     </div>
 
@@ -1023,6 +1082,7 @@ async function fcInit(){
         fcPremium=!!(tierRow&&tierRow.subscription_tier==='premium');
       }catch(tierErr){fcPremium=false;}
     }
+    await fcPrefLoad();
     applySavedSkin();
     try{if(typeof fcLoadFriends==='function')fcLoadFriends();}catch(fe){}
 
@@ -1054,6 +1114,70 @@ function toggleTheme(){
 initTheme();
 
 // ── Colour skins (Classic / Neon / Arcade / Dartboard), remembered on this device ──
+
+// ── Custom colour scheme ────────────────────────────────────────────────────
+var CU_PRESETS={
+  'High contrast':{bg:'#000000',panel:'#141414',a1:'#ffe600',a2:'#00e5ff',text:'#ffffff',red:'#ff5252'},
+  'Midnight':{bg:'#0b1020',panel:'#141b33',a1:'#7aa2ff',a2:'#ffd166',text:'#f2f5ff',red:'#ff6b81'},
+  'Club green':{bg:'#0d1711',panel:'#15251b',a1:'#f2cf4a',a2:'#6fd39a',text:'#f2f7f3',red:'#ff6b6b'},
+  'Sunset':{bg:'#2a0f1d',panel:'#3b1830',a1:'#ff9f45',a2:'#ffd166',text:'#fff4ea',red:'#ff5d8f'},
+  'Paper':{bg:'#f6f1e4',panel:'#ffffff',a1:'#1b6b3a',a2:'#b3261e',text:'#1b1b1b',red:'#b3261e'}
+};
+var CU_DEFAULT=CU_PRESETS['High contrast'];
+function cuHex(h){h=String(h||'#000000').replace('#','');if(h.length===3)h=h.split('').map(function(c){return c+c;}).join('');return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];}
+function cuToHex(r){return '#'+r.map(function(v){v=Math.max(0,Math.min(255,Math.round(v)));return (v<16?'0':'')+v.toString(16);}).join('');}
+function cuMix(a,b,t){var x=cuHex(a),y=cuHex(b);return cuToHex([x[0]+(y[0]-x[0])*t,x[1]+(y[1]-x[1])*t,x[2]+(y[2]-x[2])*t]);}
+function cuLum(h){var c=cuHex(h).map(function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];}
+function cuContrast(a,b){var l1=cuLum(a),l2=cuLum(b);if(l1<l2){var t=l1;l1=l2;l2=t;}return (l1+0.05)/(l2+0.05);}
+function cuVars(p){
+  var dark=cuLum(p.bg)<0.4;
+  return {
+    '--cu-bg':p.bg,'--cu-s2':p.panel,'--cu-s3':cuMix(p.panel,p.text,0.12),
+    '--cu-border':cuMix(p.panel,p.text,0.3),'--cu-text':p.text,'--cu-dim':cuMix(p.text,p.bg,0.38),
+    '--cu-a1':p.a1,'--cu-a2':p.a2,'--cu-red':p.red,
+    '--cu-input':dark?cuMix(p.bg,'#000000',0.5):cuMix(p.bg,'#ffffff',0.6),
+    '--cu-win':cuMix(p.bg,p.a2,0.18),'--cu-warnbg':cuMix(p.bg,p.red,0.28)
+  };
+}
+function cuLoad(){var p=null;try{p=JSON.parse(localStorage.getItem('fc_skin_custom')||'null');}catch(e){}return p&&p.bg?p:Object.assign({},CU_DEFAULT);}
+function cuApply(p){
+  var v=cuVars(p),root=document.documentElement;
+  for(var k in v)root.style.setProperty(k,v[k]);
+  if(typeof FX_PAL!=='undefined'&&FX_PAL)FX_PAL.custom=[p.a1,p.a2,p.red,p.text];
+  var d=document.getElementById('cu-dots');
+  if(d)d.innerHTML='<i style="background:'+p.bg+'"></i><i style="background:'+p.a1+'"></i><i style="background:'+p.a2+'"></i>';
+  try{localStorage.setItem('fc_skin_custom_vars',JSON.stringify(v));}catch(e){}
+}
+function cuFields(){return {bg:'cu-bg',panel:'cu-panel-c',a1:'cu-a1',a2:'cu-a2',text:'cu-text',red:'cu-red'};}
+function cuRead(){var f=cuFields(),p={};Object.keys(f).forEach(function(k){p[k]=document.getElementById(f[k]).value;});return p;}
+function cuFill(p){var f=cuFields();Object.keys(f).forEach(function(k){document.getElementById(f[k]).value=p[k];});}
+function cuChecks(p){
+  var rows=[['Text on background',p.text,p.bg],['Main accent on background',p.a1,p.bg],['Second accent on background',p.a2,p.bg],['Text on panels',p.text,p.panel]];
+  var h='',bad=0;
+  rows.forEach(function(r){var c=cuContrast(r[1],r[2]);var ok=c>=4.5;if(!ok)bad++;h+='<div class="'+(ok?'ok':'bad')+'">'+(ok?'✓ ':'⚠ ')+r[0]+': '+(ok?'easy to read':'hard to read')+' ('+c.toFixed(1)+':1)</div>';});
+  if(bad)h+='<div style="margin-top:.3rem">Tip: make the two colours further apart in lightness. 4.5:1 or more is easy to read.</div>';
+  document.getElementById('cu-checks').innerHTML=h;
+}
+function cuChange(){
+  var p=cuRead();
+  try{localStorage.setItem('fc_skin_custom',JSON.stringify(p));}catch(e){}
+  cuApply(p);cuChecks(p);
+  fcPrefSave();
+}
+function cuPreset(name){
+  var p=Object.assign({},CU_PRESETS[name]);cuFill(p);cuChange();
+}
+function cuInit(){
+  var box=document.getElementById('cu-presets');
+  if(box&&!box.childNodes.length){
+    box.innerHTML=Object.keys(CU_PRESETS).map(function(n){return '<button type="button" onclick="cuPreset(\''+n+'\')">'+n+'</button>';}).join('')
+      +'<button type="button" onclick="cuReset()">Reset</button>';
+  }
+  var p=cuLoad();cuFill(p);cuApply(p);cuChecks(p);
+}
+function cuReset(){try{localStorage.removeItem('fc_skin_custom');}catch(e){}var p=Object.assign({},CU_DEFAULT);cuFill(p);cuChange();}
+function cuShow(on){var el=document.getElementById('cu-panel');if(el)el.style.display=on?'block':'none';}
+
 var fcPremium=false;
 function skinsGated(){return (typeof SUBSCRIPTIONS_ENABLED!=='undefined')&&SUBSCRIPTIONS_ENABLED===true;}
 function skinsUnlocked(){return !skinsGated()||fcPremium;}
@@ -1068,15 +1192,48 @@ function markSkin(s){
 function applySkin(s){
   if(s==='classic')document.documentElement.removeAttribute('data-skin');
   else document.documentElement.setAttribute('data-skin',s);
+  if(s==='custom')cuInit();
+  cuShow(s==='custom');
 }
 function setSkin(s){
   if(s!=='classic'&&!skinsUnlocked()){
-    toast('Neon, Arcade and Dartboard colours come with Premium',true);
+    toast('Neon, Arcade, Dartboard and Custom colours come with Premium',true);
     return;
   }
   applySkin(s);
   try{localStorage.setItem('fc_skin',s);}catch(e){}
   markSkin(s);
+  fcPrefSave();
+}
+// ── Account sync for colours (table user_preferences; falls back to this device if unavailable) ──
+var fcPrefTimer=null;
+function fcPrefSave(){
+  clearTimeout(fcPrefTimer);
+  fcPrefTimer=setTimeout(async function(){
+    try{
+      if(typeof fcUser==='undefined'||!fcUser||!fcUser.id)return;
+      var skin='classic',cu=null;
+      try{skin=localStorage.getItem('fc_skin')||'classic';cu=JSON.parse(localStorage.getItem('fc_skin_custom')||'null');}catch(e){}
+      if(['classic','neon','arcade','dartboard','custom'].indexOf(skin)<0)skin='classic';
+      await sb.from('user_preferences').upsert({user_id:fcUser.id,skin:skin,custom_colours:cu,updated_at:new Date().toISOString()});
+    }catch(e){console.warn('Colour sync failed (non-fatal):',e);}
+  },800);
+}
+async function fcPrefLoad(){
+  try{
+    var r=await sb.from('user_preferences').select('skin,custom_colours').eq('user_id',fcUser.id).maybeSingle();
+    if(r.error)return;
+    if(r.data){
+      try{
+        localStorage.setItem('fc_skin',r.data.skin||'classic');
+        if(r.data.custom_colours&&r.data.custom_colours.bg){localStorage.setItem('fc_skin_custom',JSON.stringify(r.data.custom_colours));cuApply(r.data.custom_colours);}
+      }catch(e){}
+    }else{
+      // First time on the account: upload whatever this device already has
+      var has='classic';try{has=localStorage.getItem('fc_skin')||'classic';}catch(e){}
+      if(has!=='classic')fcPrefSave();
+    }
+  }catch(e){console.warn('Colour load failed (non-fatal):',e);}
 }
 function applySavedSkin(){
   var s='classic';try{s=localStorage.getItem('fc_skin')||'classic';}catch(e){}
@@ -1311,6 +1468,7 @@ function fxCupSvg(){
   var sk=fxSkin(),a='#e0243a',b='#1fa05a',base='#3a3a3a';
   if(sk==='neon'){a='#ff2bd6';b='#22e6ff';base='#262647';}
   else if(sk==='arcade'){a='#ff3d81';b='#ffd400';base='#ff3d81';}
+  else if(sk==='custom'&&FX_PAL.custom){a=FX_PAL.custom[0];b=FX_PAL.custom[1];base=FX_PAL.custom[2];}
   return '<svg viewBox="0 0 200 220" width="150" height="165" role="img" aria-label="Winner\'s cup">'
    +'<path d="M52 40 C14 40 10 92 52 104" fill="none" stroke="#c9a227" stroke-width="10" stroke-linecap="round"/>'
    +'<path d="M148 40 C186 40 190 92 148 104" fill="none" stroke="#c9a227" stroke-width="10" stroke-linecap="round"/>'
@@ -3650,6 +3808,6 @@ window.hiMatcher=new RegExpMatcher({
   ...englishRecommendedTransformers
 });
 </script>
-<div style="position:fixed;bottom:6px;right:8px;font-size:.65rem;color:#4a5a4a;opacity:.6;z-index:999;pointer-events:none">v-voice-board</div>
+<div style="position:fixed;bottom:6px;right:8px;font-size:.65rem;color:#4a5a4a;opacity:.6;z-index:999;pointer-events:none">v-custom-colours-sync</div>
 </body>
 </html>
