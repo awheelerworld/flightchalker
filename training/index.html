@@ -300,6 +300,37 @@ html[data-skin="dartboard"] .dbl-btn.done{background:var(--s2);border-color:#4fd
 html[data-skin="dartboard"] .qs-btn:hover{background:#4fd68a;border-color:#4fd68a;color:#101010}
 html[data-skin="dartboard"] input:focus,html[data-skin="dartboard"] select:focus{border-color:#4fd68a !important}
 </style>
+<style>
+/* ── Voice + tap-the-board entry ── */
+.ti{margin:.75rem 0}
+.ti-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.ti-btn{min-height:52px;padding:.5rem .75rem;border-radius:8px;border:1px solid var(--border);background:var(--s3);color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.ti-btn:hover{border-color:var(--green)}
+.ti-btn[aria-pressed="true"],.ti-btn.listening{border-color:var(--amber);color:var(--amber)}
+.ti-btn.listening{animation:tipulse 1.2s ease-in-out infinite}
+@keyframes tipulse{50%{box-shadow:0 0 0 4px rgba(232,200,64,.25)}}
+.ti-status{min-height:1.2rem;margin-top:.4rem;font-size:.82rem;color:var(--dim);text-align:center}
+.ti-panel{display:none;margin-top:.6rem;background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:.7rem}
+.ti-chips{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin-bottom:.4rem}
+.ti-chip{min-width:56px;text-align:center;padding:.35rem .5rem;border-radius:6px;border:1px solid var(--border);background:var(--bg);font-weight:700;color:var(--dim)}
+.ti-chip.on{color:var(--amber);border-color:var(--amber)}
+.ti-msg{font-size:.9rem;font-weight:600;margin:.2rem 0 .4rem;min-height:1.3rem}
+.ti-svg{display:block;width:100%;max-width:440px;margin:0 auto;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.ti-acts{display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap}
+.ti-acts button{flex:1;min-width:110px;min-height:48px;border-radius:8px;border:1px solid var(--border);background:var(--s3);color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+.ti-acts button.go{background:var(--green);border-color:var(--green);color:#fff}
+.ti-acts button:disabled{opacity:.45}
+.ti-conf{display:none;margin-top:.6rem;background:var(--s2);border:1px solid var(--amber);border-radius:10px;padding:.7rem;text-align:center}
+.ti-conf b{font-size:1.8rem;color:var(--amber);font-family:'Barlow Condensed',sans-serif}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d1711">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Flight Chalker">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/fc-pwa.js" defer></script>
 </head>
 <body>
 
@@ -620,6 +651,7 @@ html[data-skin="dartboard"] input:focus,html[data-skin="dartboard"] select:focus
         <button class="btn-hit" onclick="coResult(true)">✓ Hit!</button>
         <button class="btn-miss" onclick="coResult(false)">✗ Miss</button>
       </div>
+      <div class="ti" data-ti="checkout"></div>
       <button class="btn-next" onclick="coNext()">Skip →</button>
     </div>
     <div class="history-list" id="co-history"></div>
@@ -643,6 +675,7 @@ html[data-skin="dartboard"] input:focus,html[data-skin="dartboard"] select:focus
         <button class="btn-hit" onclick="atcHit()">✓ Hit!</button>
         <button class="btn-miss" onclick="atcMiss()">✗ Miss (+1 dart)</button>
       </div>
+      <div class="ti" data-ti="atc"></div>
     </div>
   </div>
 </div>
@@ -664,6 +697,7 @@ html[data-skin="dartboard"] input:focus,html[data-skin="dartboard"] select:focus
         <button class="btn-hit" onclick="bobsResult(true)">✓ Hit Double!</button>
         <button class="btn-miss" onclick="bobsResult(false)">✗ Missed</button>
       </div>
+      <div class="ti" data-ti="bobs"></div>
     </div>
   </div>
 </div>
@@ -689,6 +723,7 @@ html[data-skin="dartboard"] input:focus,html[data-skin="dartboard"] select:focus
         <button class="btn-hit" onclick="dpResult(true)">✓ Hit!</button>
         <button class="btn-miss" onclick="dpResult(false)">✗ Miss</button>
       </div>
+      <div class="ti" data-ti="doubles"></div>
       <button class="btn-next" onclick="dpNextDouble()">Next Double →</button>
     </div>
     <div class="history-list" id="dp-history"></div>
@@ -716,6 +751,7 @@ html[data-skin="dartboard"] input:focus,html[data-skin="dartboard"] select:focus
         <button class="btn-hit" onclick="tpResult(true)">✓ Hit!</button>
         <button class="btn-miss" onclick="tpResult(false)">✗ Miss</button>
       </div>
+      <div class="ti" data-ti="trebles"></div>
       <button class="btn-next" onclick="tpNextTreble()">Next Treble →</button>
     </div>
     <div class="history-list" id="tp-history"></div>
@@ -767,6 +803,7 @@ html[data-skin="dartboard"] input:focus,html[data-skin="dartboard"] select:focus
     <div class="input-area" id="cpu-input-area">
       <div class="input-label">Enter your 3-dart score · must finish on a double or Bull</div>
       <div class="display-input" id="cpu-display">0</div>
+      <div class="ti" data-ti="cpu"></div>
       <div class="quick-scores">
         <div class="qs-btn" onclick="cpuQuickScore(26)">26</div>
         <div class="qs-btn" onclick="cpuQuickScore(41)">41</div>
@@ -1882,5 +1919,378 @@ function setSkin(sk){
   markSkin(sk);})();
 </script>
 <div style="position:fixed;bottom:6px;right:8px;font-size:.65rem;color:#4a5a4a;opacity:.6;z-index:999;pointer-events:none">v-skins</div>
+<script>
+// ═══ Voice + tap-the-board entry for the Training Zone ═══════════════════════
+// ── Voice score parser ─────────────────────────────────────────────────────
+var FCV_UNITS={zero:0,oh:0,o:0,nought:0,none:0,nil:0,one:1,won:1,two:2,to:2,too:2,three:3,four:4,for:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
+var FCV_TENS={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+function fcvNorm(t){
+  return String(t||'').toLowerCase().replace(/[-–,.!?]/g,' ').replace(/\b(\d+)\s*(st|nd|rd|th)\b/g,'$1')
+    .replace(/\btriple\b/g,'treble').replace(/\bbullseye\b|\bbull's eye\b|\bbulls eye\b|\bbulls\b/g,'bull')
+    .replace(/\s+/g,' ').trim();
+}
+// words -> number (0..180) or null
+function fcvNumber(words){
+  if(!words.length)return null;
+  if(words.length===1&&/^\d+$/.test(words[0]))return parseInt(words[0],10);
+  if(words.every(function(w){return /^\d+$/.test(w);}))return parseInt(words.join(''),10);
+  var w=words.filter(function(x){return x!=='and'&&x!=='a'||false;});
+  var lead=words[0]==='a'; // "a hundred and ..."
+  w=words.filter(function(x){return x!=='and';});
+  if(w[0]==='a')w[0]='one';
+  // "ton" / "ton forty"
+  if(w[0]==='ton'){w[0]='hundred';w.unshift('one');}
+  // single digits spoken one by one: "one four zero"
+  if(w.length>=2&&w.every(function(x){return FCV_UNITS[x]!==undefined&&FCV_UNITS[x]<10;})&&w.indexOf('hundred')<0){
+    return parseInt(w.map(function(x){return FCV_UNITS[x];}).join(''),10);
+  }
+  // "one eighty", "one forty five" -> 1xx (no 'hundred')
+  if(w[0]==='one'&&w.length>=2&&w.indexOf('hundred')<0&&(FCV_TENS[w[1]]!==undefined||(FCV_UNITS[w[1]]!==undefined&&FCV_UNITS[w[1]]>=10))){
+    w=['one','hundred'].concat(w.slice(1));
+  }
+  var total=0,cur=0,seen=false;
+  for(var i=0;i<w.length;i++){
+    var x=w[i];
+    if(/^\d+$/.test(x)){cur+=parseInt(x,10);seen=true;}
+    else if(FCV_UNITS[x]!==undefined){cur+=FCV_UNITS[x];seen=true;}
+    else if(FCV_TENS[x]!==undefined){cur+=FCV_TENS[x];seen=true;}
+    else if(x==='hundred'){cur=(cur||1)*100;seen=true;}
+    else return null;
+  }
+  total+=cur;
+  return seen?total:null;
+}
+// dart-by-dart: "treble twenty, single five, bull" -> {total, darts[]}
+function fcvDarts(t){
+  var words=t.split(' '),darts=[],mult=1,buf=[],bull=false,outer=false;
+  function flush(){
+    if(!buf.length&&!bull&&!outer&&mult===1)return;
+  }
+  var i=0,cur=null;
+  function push(v,label){darts.push({v:v,label:label});mult=1;buf=[];}
+  while(i<words.length){
+    var w=words[i];
+    if(w==='treble'){mult=3;i++;continue;}
+    if(w==='double'){mult=2;i++;continue;}
+    if(w==='single'){mult=1;i++;continue;}
+    if(w==='miss'||w==='missed'||w==='nothing'){push(0,'miss');i++;continue;}
+    if(w==='outer'||w==='bull'){
+      // collect "outer" / "bull" / "twenty five"
+      if(w==='bull'){push(50,'bull');i++;continue;}
+      if(words[i+1]==='bull'){push(25,'outer');i+=2;continue;}
+      push(25,'25');i++;if(words[i]==='twenty'&&words[i+1]==='five')i+=2;continue;
+    }
+    // number word(s): try longest run of number words (max 2: "twenty five" not valid for darts except 25)
+    var run=[],j=i;
+    while(j<words.length&&(FCV_UNITS[words[j]]!==undefined||FCV_TENS[words[j]]!==undefined||/^\d+$/.test(words[j]))&&run.length<2){run.push(words[j]);j++;}
+    if(!run.length)return null;
+    var n=fcvNumber(run);
+    if(n===null)return null;
+    if(run.length===2&&n>20&&n!==25){ // e.g. "twenty one" is not a dart: treat as two darts
+      var a=fcvNumber([run[0]]),b=fcvNumber([run[1]]);
+      if(a===null||b===null)return null;
+      var base=mult; push(a*base,(base>1?(base===3?'T':'D'):'')+a); push(b,''+b);
+      i=j;continue;
+    }
+    if(!((n>=1&&n<=20)||n===25))return null;
+    if(n===25&&mult===3)return null;
+    push(n*mult,(mult===3?'T':mult===2?'D':'')+n);
+    i=j;
+  }
+  if(!darts.length||darts.length>3)return null;
+  var total=darts.reduce(function(s,d){return s+d.v;},0);
+  return {total:total,darts:darts};
+}
+// -> {type:'score',value,detail} | {type:'bust'} | {type:'undo'} | null
+function parseVoiceScore(text){
+  var t=fcvNorm(text);
+  if(!t)return null;
+  if(/\b(bust|busted|no finish)\b/.test(t))return {type:'bust'};
+  if(/^(undo|go back|take that back|back|cancel that)$/.test(t))return {type:'undo'};
+  if(/^(no score|nothing|zero|nil|none|nought|miss|missed all|no scorer)$/.test(t))return {type:'score',value:0,detail:'No score'};
+  if(/^(maximum|max|one hundred and eighty|one eighty)$/.test(t))return {type:'score',value:180,detail:'180'};
+  if(/\b(treble|double|single|bull|outer|miss|missed)\b/.test(t)){
+    var d=fcvDarts(t);
+    if(d&&d.total>=0&&d.total<=180)return {type:'score',value:d.total,detail:d.darts.map(function(x){return x.label;}).join(' + ')+' = '+d.total};
+    return null;
+  }
+  var words=t.split(' ');
+  var n=fcvNumber(words);
+  if(n!==null&&n>=0&&n<=180)return {type:'score',value:n,detail:''};
+  return null;
+}
+
+var TI={open:{},darts:{},rec:null,listening:null,lock:0,timer:null,pending:null};
+var TI_GAMES=['checkout','atc','bobs','doubles','trebles','cpu'];
+var TI_ORDER=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+var TI_S=1.1,TI_C=220,TI_R={bull:6.35,outer:15.9,tIn:99,tOut:107,dIn:162,dOut:170};
+function tiPol(r,deg){var a=(deg-90)*Math.PI/180;return [TI_C+r*TI_S*Math.cos(a),TI_C+r*TI_S*Math.sin(a)];}
+function tiWedge(r1,r2,a1,a2){
+  var p1=tiPol(r2,a1),p2=tiPol(r2,a2),p3=tiPol(r1,a2),p4=tiPol(r1,a1);
+  return 'M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' A'+(r2*TI_S).toFixed(1)+' '+(r2*TI_S).toFixed(1)+' 0 0 1 '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)
+    +' L'+p3[0].toFixed(1)+' '+p3[1].toFixed(1)+' A'+(r1*TI_S).toFixed(1)+' '+(r1*TI_S).toFixed(1)+' 0 0 0 '+p4[0].toFixed(1)+' '+p4[1].toFixed(1)+' Z';
+}
+function tiBoardSvg(g){
+  var h='<circle cx="'+TI_C+'" cy="'+TI_C+'" r="'+(TI_R.dOut*TI_S+14)+'" fill="#0b0f0c" stroke="#2a3a2e" stroke-width="2"/>';
+  for(var i=0;i<20;i++){
+    var a1=i*18-9,a2=i*18+9,even=i%2===0,sc=even?'#17201a':'#e9dfc4',rc=even?'#c0392b':'#2f7d4a';
+    h+='<path d="'+tiWedge(TI_R.outer,TI_R.tIn,a1,a2)+'" fill="'+sc+'" stroke="#8a8f86" stroke-width=".6"/>';
+    h+='<path d="'+tiWedge(TI_R.tIn,TI_R.tOut,a1,a2)+'" fill="'+rc+'" stroke="#8a8f86" stroke-width=".6"/>';
+    h+='<path d="'+tiWedge(TI_R.tOut,TI_R.dIn,a1,a2)+'" fill="'+sc+'" stroke="#8a8f86" stroke-width=".6"/>';
+    h+='<path d="'+tiWedge(TI_R.dIn,TI_R.dOut,a1,a2)+'" fill="'+rc+'" stroke="#8a8f86" stroke-width=".6"/>';
+    var tp=tiPol(TI_R.dOut+9.5,i*18);
+    h+='<text x="'+tp[0].toFixed(1)+'" y="'+(tp[1]+5).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#e9dfc4" font-family="Barlow Condensed,sans-serif">'+TI_ORDER[i]+'</text>';
+  }
+  h+='<circle cx="'+TI_C+'" cy="'+TI_C+'" r="'+(TI_R.outer*TI_S)+'" fill="#2f7d4a" stroke="#8a8f86" stroke-width=".6"/>';
+  h+='<circle cx="'+TI_C+'" cy="'+TI_C+'" r="'+(TI_R.bull*TI_S)+'" fill="#c0392b" stroke="#8a8f86" stroke-width=".6"/>';
+  h+='<g id="ti-dots-'+g+'"></g>';
+  return h;
+}
+function tiHit(x,y){
+  var dx=x-TI_C,dy=y-TI_C,r=Math.sqrt(dx*dx+dy*dy)/TI_S;
+  if(r>TI_R.dOut+4)return null;
+  if(r<=TI_R.bull)return {label:'Bull',v:50,seg:25,m:2,dbl:true};
+  if(r<=TI_R.outer)return {label:'25',v:25,seg:25,m:1,dbl:false};
+  var ang=(Math.atan2(dx,-dy)*180/Math.PI+360+9)%360,n=TI_ORDER[Math.floor(ang/18)%20];
+  if(r<=TI_R.tIn)return {label:'S'+n,v:n,seg:n,m:1,dbl:false};
+  if(r<=TI_R.tOut)return {label:'T'+n,v:n*3,seg:n,m:3,dbl:false};
+  if(r<=TI_R.dIn)return {label:'S'+n,v:n,seg:n,m:1,dbl:false};
+  return {label:'D'+n,v:n*2,seg:n,m:2,dbl:true};
+}
+// a spoken dart {v,label} -> same shape as a tapped dart
+function tiFromVoice(d){
+  var l=String(d.label);
+  if(l==='miss')return {label:'Miss',v:0,seg:0,m:0,dbl:false};
+  if(l==='bull')return {label:'Bull',v:50,seg:25,m:2,dbl:true};
+  if(l==='outer'||l==='25')return {label:'25',v:25,seg:25,m:1,dbl:false};
+  var m=/^([TD]?)(\d+)$/.exec(l);if(!m)return null;
+  var n=parseInt(m[2],10),mult=m[1]==='T'?3:m[1]==='D'?2:1;
+  return {label:(m[1]||'S')+n,v:n*mult,seg:n,m:mult,dbl:mult===2};
+}
+function tiCtl(g){return document.querySelector('.ti[data-ti="'+g+'"]');}
+function tiEl(g,k){return document.getElementById('ti-'+k+'-'+g);}
+function tiSupported(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition);}
+function tiStatus(g,m,err){var e=tiEl(g,'status');if(e){e.textContent=m||'';e.style.color=err?'#ff8080':'var(--dim)';}}
+function tiMsg(g,m){var e=tiEl(g,'msg');if(e)e.textContent=m||'';}
+
+function tiBuild(){
+  TI_GAMES.forEach(function(g){
+    var c=tiCtl(g);if(!c||c.getAttribute('data-built'))return;
+    c.setAttribute('data-built','1');
+    var cpu=g==='cpu';
+    c.innerHTML=
+      '<div class="ti-row">'
+      +(tiSupported()?'<button type="button" class="ti-btn" id="ti-mic-'+g+'" onclick="tiVoiceStart(\''+g+'\')">🎙 Say it</button>':'<button type="button" class="ti-btn" disabled title="Voice is not supported in this browser">🎙 Not available</button>')
+      +'<button type="button" class="ti-btn" id="ti-tap-'+g+'" aria-pressed="false" onclick="tiToggle(\''+g+'\')">🎯 Tap board</button></div>'
+      +'<div class="ti-status" id="ti-status-'+g+'" role="status" aria-live="polite"></div>'
+      +'<div class="ti-conf" id="ti-conf-'+g+'"><div style="font-size:.8rem;color:var(--dim)">Heard</div><b id="ti-conf-val-'+g+'"></b><div id="ti-conf-det-'+g+'" style="font-size:.85rem;margin:.2rem 0"></div><div id="ti-conf-cnt-'+g+'" style="font-size:.8rem;color:var(--dim)"></div>'
+      +'<div class="ti-acts"><button type="button" class="go" onclick="tiConfirmGo(\''+g+'\')">Submit now</button><button type="button" onclick="tiConfirmCancel(\''+g+'\')">Cancel</button></div></div>'
+      +'<div class="ti-panel" id="ti-panel-'+g+'">'
+      +'<div class="ti-chips" id="ti-chips-'+g+'"></div><div class="ti-msg" id="ti-msg-'+g+'">Tap where each dart landed</div>'
+      +'<svg class="ti-svg" id="ti-svg-'+g+'" viewBox="0 0 440 440" role="img" aria-label="Dartboard: tap where your dart landed"></svg>'
+      +'<div class="ti-acts"><button type="button" onclick="tiUndoDart(\''+g+'\')">↶ Undo dart</button><button type="button" onclick="tiMissDart(\''+g+'\')">✗ Missed board</button>'
+      +(cpu?'<button type="button" class="go" id="ti-submit-cpu" onclick="tiCpuSubmit()" disabled>Submit turn</button>':'')+'</div></div>';
+    var svg=tiEl(g,'svg');svg.innerHTML=tiBoardSvg(g);
+    svg.addEventListener('pointerdown',function(ev){tiTap(g,ev);});
+    TI.darts[g]=[];tiRender(g);
+  });
+}
+function tiToggle(g,force){
+  var on=force!==undefined?force:!TI.open[g];
+  TI.open[g]=on;
+  var p=tiEl(g,'panel');if(p)p.style.display=on?'block':'none';
+  var b=tiEl(g,'tap');if(b){b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'⌨ Hide board':'🎯 Tap board';}
+  var c=tiCtl(g);
+  // hide the plain buttons / keypad while the board is open
+  var hide=[];
+  if(g==='cpu'){var ia=document.getElementById('cpu-input-area');if(ia)hide=ia.querySelectorAll('.quick-scores,.numpad,.display-input,.btn-row');}
+  else if(c&&c.previousElementSibling&&c.previousElementSibling.classList.contains('btn-row'))hide=[c.previousElementSibling];
+  Array.prototype.forEach.call(hide,function(e){e.style.display=on?'none':'';});
+  if(on){TI.darts[g]=[];tiRender(g);}
+  try{localStorage.setItem('fc_tboard_'+g,on?'1':'0');}catch(e){}
+}
+function tiTap(g,ev){
+  if(!TI.open[g])return;
+  ev.preventDefault();
+  var svg=tiEl(g,'svg'),pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;
+  var p=pt.matrixTransform(svg.getScreenCTM().inverse()),d=tiHit(p.x,p.y);
+  if(!d)return;d.x=p.x;d.y=p.y;tiDart(g,d);
+}
+function tiMissDart(g){tiDart(g,{label:'Miss',v:0,seg:0,m:0,dbl:false});}
+function tiUndoDart(g){if(g==='cpu'||g==='checkout'||g==='bobs'){TI.darts[g].pop();tiRender(g);}}
+
+function tiRender(g){
+  var ds=TI.darts[g]||[],chips=tiEl(g,'chips');
+  if(chips){var h='',n=(g==='cpu'||g==='checkout'||g==='bobs')?3:0;
+    if(n){for(var i=0;i<n;i++){var d=ds[i];h+='<span class="ti-chip'+(d?' on':'')+'">'+(d?d.label:'–')+'</span>';}}
+    chips.innerHTML=h;}
+  var dots=document.getElementById('ti-dots-'+g);
+  if(dots)dots.innerHTML=ds.map(function(d){if(d.x==null)return '';
+    return '<circle cx="'+d.x.toFixed(1)+'" cy="'+d.y.toFixed(1)+'" r="9" fill="#f2cf4a" stroke="#000" stroke-width="1.5"/>';}).join('');
+  if(g==='cpu')tiCpuMsg();
+}
+function tiResetDarts(g){TI.darts[g]=[];if(tiEl(g,'chips'))tiRender(g);}
+
+// ── what each drill does with a dart ──
+function tiGuard(){if(Date.now()<TI.lock)return true;return false;}
+function tiDart(g,d){
+  if(tiGuard())return;
+  if(g==='cpu'){tiCpuDart(d);return;}
+  if(g==='checkout')return tiCheckoutDart(d);
+  var hit=false,target='';
+  if(g==='atc'){
+    var t=atc.current<=20?atc.current:25;
+    hit=d.m>0&&d.seg===t;
+    tiMsg(g,(hit?'Hit ':'Missed ')+(atc.current<=20?atc.current:'Bull')+' — you threw '+d.label);
+    TI.lock=Date.now()+350;
+    return hit?atcHit():atcMiss();
+  }
+  if(g==='doubles'){
+    hit=dp.target===25?(d.seg===25&&d.m===2):(d.dbl&&d.seg===dp.target);
+    tiMsg(g,(hit?'Hit — ':'Missed — ')+'you threw '+d.label);
+    TI.lock=Date.now()+350;return dpResult(hit);
+  }
+  if(g==='trebles'){
+    hit=d.m===3&&d.seg===tp.target;
+    tiMsg(g,(hit?'Hit — ':'Missed — ')+'you threw '+d.label);
+    TI.lock=Date.now()+350;return tpResult(hit);
+  }
+  if(g==='bobs'){
+    TI.darts.bobs.push(d);tiRender('bobs');
+    hit=d.dbl&&d.seg===bobs.current;
+    if(hit){tiMsg(g,'Hit D'+bobs.current+'!');TI.lock=Date.now()+500;return bobsResult(true);}
+    if(TI.darts.bobs.length>=3){tiMsg(g,'Three darts, no D'+bobs.current);TI.lock=Date.now()+500;return bobsResult(false);}
+    tiMsg(g,'D'+bobs.current+' not hit yet — '+(3-TI.darts.bobs.length)+' dart'+(3-TI.darts.bobs.length===1?'':'s')+' left');
+  }
+}
+function tiCheckoutDart(d){
+  var ds=TI.darts.checkout,max=co.level===1?1:co.level===2?2:3;
+  ds.push(d);tiRender('checkout');
+  var rem=co.target-ds.reduce(function(s,x){return s+x.v;},0),res=null;
+  if(rem<0||rem===1)res=false;
+  else if(rem===0)res=!!d.dbl;
+  else if(ds.length>=max)res=false;
+  if(res===null){tiMsg('checkout',rem+' left — '+(max-ds.length)+' dart'+(max-ds.length===1?'':'s')+' to go');return;}
+  tiMsg('checkout',res?'Checked out '+co.target+'!':(rem===0?'Finished on a single — not a double':rem<0||rem===1?'Bust':'Not finished in '+max+' dart'+(max===1?'':'s')));
+  TI.lock=Date.now()+900;
+  coResult(res);
+}
+// keep the dart list in step when the page moves on by itself
+['coNext','bobsResult'].forEach(function(n){
+  var f=window[n];if(typeof f!=='function')return;
+  window[n]=function(){tiResetDarts(n==='coNext'?'checkout':'bobs');return f.apply(this,arguments);};
+});
+
+// ── CPU match: a whole visit, then submit ──
+function tiCpuDone(){
+  var ds=TI.darts.cpu;if(ds.length>=3)return true;if(!ds.length)return false;
+  var rem=cpu.you-ds.reduce(function(s,d){return s+d.v;},0);
+  return rem<=1;
+}
+function tiCpuDart(d){
+  if(!cpu||!cpu.yourTurn)return;
+  if(tiCpuDone()){tiMsg('cpu','That turn is complete. Submit it or undo a dart.');return;}
+  TI.darts.cpu.push(d);tiRender('cpu');
+}
+function tiCpuMsg(){
+  var ds=TI.darts.cpu||[],b=document.getElementById('ti-submit-cpu');
+  if(b)b.disabled=!ds.length||!cpu||!cpu.yourTurn;
+  if(!cpu||!ds.length){tiMsg('cpu','Tap where each dart landed');return;}
+  var total=ds.reduce(function(s,d){return s+d.v;},0),rem=cpu.you-total,last=ds[ds.length-1];
+  if(rem<0||rem===1)tiMsg('cpu','Bust — '+total+' is too many');
+  else if(rem===0)tiMsg('cpu',last.dbl?'Checkout! '+total:'Bust — you must finish on a double');
+  else tiMsg('cpu',total+' scored · leaves '+rem);
+}
+function tiCpuSubmit(){
+  var ds=TI.darts.cpu;if(!ds.length||!cpu||!cpu.yourTurn)return;
+  var total=ds.reduce(function(s,d){return s+d.v;},0),rem=cpu.you-total,last=ds[ds.length-1];
+  TI.darts.cpu=[];tiRender('cpu');
+  if(rem===0&&!last.dbl)applyYourTurn(cpu.you+1); // finishing on a single is a bust
+  else applyYourTurn(total);
+}
+
+// ── Voice ──
+var TI_HIT=/^(hit|hit it|yes|yeah|yep|got it|nailed it|in|bang|on)$/,TI_MISS=/^(miss|missed|no|nope|nothing|missed it|off)$/;
+function tiVoiceStart(g){
+  if(!tiSupported()){return;}
+  if(TI.listening){try{TI.rec.stop();}catch(e){}return;}
+  tiConfirmCancel(g,true);
+  var ack=false;try{ack=localStorage.getItem('fc_voice_ack')==='1';}catch(e){}
+  if(!ack){
+    if(!confirm('Voice entry uses your browser’s speech recognition. In Chrome the audio is sent to Google to be turned into text. Flight Chalker does not record or keep it.\n\nTap OK to continue.'))return;
+    try{localStorage.setItem('fc_voice_ack','1');}catch(e){}
+  }
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=new SR(),handled=false;
+  rec.lang='en-GB';rec.interimResults=false;rec.maxAlternatives=5;rec.continuous=false;
+  rec.onresult=function(ev){handled=true;var res=ev.results[0],alts=[];for(var i=0;i<res.length;i++)alts.push(res[i].transcript);tiVoiceHandle(g,alts);};
+  rec.onerror=function(ev){handled=true;
+    var m={'not-allowed':'Microphone is blocked. Allow it in your browser settings to use voice.','service-not-allowed':'Microphone is blocked. Allow it in your browser settings to use voice.','no-speech':'Didn’t hear anything. Tap the mic and try again.','audio-capture':'No microphone found.','network':'Voice needs an internet connection.'};
+    tiStatus(g,m[ev.error]||'Voice stopped. Tap the mic to try again.',true);};
+  rec.onend=function(){TI.listening=null;tiMicBtn(g,false);if(!handled)tiStatus(g,'Didn’t catch that. Tap the mic and try again.',true);};
+  try{rec.start();TI.rec=rec;TI.listening=g;tiMicBtn(g,true);
+    tiStatus(g,g==='cpu'?'Listening… say the score, e.g. “one forty” or “treble twenty, five, bull”':g==='checkout'?'Listening… say “hit”, “miss”, or the darts, e.g. “treble twenty, double ten”':'Listening… say “hit”, “miss”, or the dart, e.g. “double sixteen”');
+  }catch(e){TI.listening=null;tiMicBtn(g,false);tiStatus(g,'Could not start the microphone.',true);}
+}
+function tiMicBtn(g,on){var b=tiEl(g,'mic');if(!b)return;b.classList.toggle('listening',on);b.textContent=on?'🎙 Listening…':'🎙 Say it';}
+function tiVoiceHandle(g,alts){
+  if(g==='cpu')return tiCpuVoice(alts);
+  var verdict=null,darts=null,heard=alts[0];
+  for(var i=0;i<alts.length&&verdict===null&&!darts;i++){
+    var t=fcvNorm(alts[i]);
+    if(TI_HIT.test(t))verdict=true;
+    else if(TI_MISS.test(t))verdict=false;
+    else{var d=fcvDarts(t);if(d&&d.darts.length)darts=d.darts;}
+  }
+  tiStatus(g,'');
+  if(verdict!==null){
+    if(g==='checkout')return coResult(verdict);
+    if(g==='atc')return verdict?atcHit():atcMiss();
+    if(g==='bobs')return bobsResult(verdict);
+    if(g==='doubles')return dpResult(verdict);
+    if(g==='trebles')return tpResult(verdict);
+  }
+  if(darts){
+    var list=darts.map(tiFromVoice).filter(Boolean);
+    // per-dart drills handle one dart at a time; feed each in turn, spaced so the screen can update
+    list.forEach(function(d,i){setTimeout(function(){TI.lock=0;tiDart(g,d);},i*450);});
+    return;
+  }
+  tiStatus(g,'Heard “'+heard+'” but couldn’t read a result from it. Try “hit”, “miss” or a dart like “double sixteen”.',true);
+}
+function tiCpuVoice(alts){
+  var p=null,heard=alts[0];
+  for(var i=0;i<alts.length&&!p;i++)p=parseVoiceScore(alts[i]);
+  if(!p){tiStatus('cpu','Heard “'+heard+'” but couldn’t read a score from it. Try again.',true);return;}
+  if(!cpu||!cpu.yourTurn)return;
+  if(p.type==='undo'){tiStatus('cpu','');cpuUndo();return;}
+  if(p.type==='bust'){tiStatus('cpu','');applyYourTurn(cpu.you+1);return;}
+  var left=cpu.you-p.value,note=left<0||left===1?'That is a bust':left===0?'Checkout!':'Leaves '+left;
+  tiConfirm('cpu',p.value,p.detail,note,left===0);
+}
+function tiConfirm(g,val,detail,note,isCheckout){
+  TI.pending={g:g,val:val};
+  document.getElementById('ti-conf-val-'+g).textContent=val;
+  document.getElementById('ti-conf-det-'+g).textContent=(detail&&detail!==String(val)?detail+' · ':'')+note;
+  document.getElementById('ti-conf-'+g).style.display='block';tiStatus(g,'');
+  var n=isCheckout?0:4,cnt=document.getElementById('ti-conf-cnt-'+g);clearInterval(TI.timer);
+  if(!n){cnt.textContent='';return;}
+  cnt.textContent='Submitting in '+n+'…';
+  TI.timer=setInterval(function(){n--;if(n<=0){clearInterval(TI.timer);tiConfirmGo(g);}else cnt.textContent='Submitting in '+n+'…';},1000);
+}
+function tiConfirmCancel(g,silent){
+  clearInterval(TI.timer);TI.pending=null;
+  var b=document.getElementById('ti-conf-'+g);if(b&&b.style.display!=='none'){b.style.display='none';if(!silent)tiStatus(g,'Cancelled. Tap the mic to say it again.');}
+}
+function tiConfirmGo(g){
+  clearInterval(TI.timer);
+  var p=TI.pending;TI.pending=null;
+  var b=document.getElementById('ti-conf-'+g);if(b)b.style.display='none';
+  if(p&&p.g==='cpu'&&cpu&&cpu.yourTurn)applyYourTurn(p.val);
+}
+document.addEventListener('DOMContentLoaded',function(){
+  tiBuild();
+  TI_GAMES.forEach(function(g){try{if(localStorage.getItem('fc_tboard_'+g)==='1')tiToggle(g,true);}catch(e){}});
+});
+</script>
 </body>
 </html>
