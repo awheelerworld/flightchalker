@@ -509,6 +509,14 @@ html[data-skin="custom"] .killer-badge{background:var(--cu-bg);color:var(--cu-re
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="/fc-theme.css">
 <script>try{var _s=localStorage.getItem('fc_skin');if(_s==='neon'||_s==='arcade'||_s==='dartboard')document.documentElement.setAttribute('data-skin',_s);if(_s==='custom'){var _v=JSON.parse(localStorage.getItem('fc_skin_custom_vars')||'null');if(_v){for(var _k in _v)document.documentElement.style.setProperty(_k,_v[_k]);document.documentElement.setAttribute('data-skin','custom');}}}catch(e){}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d1711">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Flight Chalker">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/fc-pwa.js" defer></script>
 </head>
 <body>
 
@@ -3808,6 +3816,6 @@ window.hiMatcher=new RegExpMatcher({
   ...englishRecommendedTransformers
 });
 </script>
-<div style="position:fixed;bottom:6px;right:8px;font-size:.65rem;color:#4a5a4a;opacity:.6;z-index:999;pointer-events:none">v-custom-colours-sync</div>
+<div style="position:fixed;bottom:6px;right:8px;font-size:.65rem;color:#4a5a4a;opacity:.6;z-index:999;pointer-events:none">v-app</div>
 </body>
 </html>
