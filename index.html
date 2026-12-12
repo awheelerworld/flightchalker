@@ -597,6 +597,7 @@ html{scroll-behavior:smooth}
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/fc-pwa.js" defer></script>
+<script src="/fc-links.js" defer></script>
 </head>
 <body>
 
@@ -610,7 +611,7 @@ html{scroll-behavior:smooth}
     <nav class="fc-nav" aria-label="Main">
       <a class="fc-brand" href="#top"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#f1efe4" stroke-width="1.5"/><circle cx="17" cy="17" r="9" fill="none" stroke="#f1efe4" stroke-width="1.5"/><circle cx="17" cy="17" r="3" fill="#f2cf4a"/></svg><span>Flight Chalker</span></a>
       <div class="fc-nav-links">
-        <a href="/scorer">Scorer</a><a href="/training">Training</a><a href="/checkout">Checkouts</a>
+        <a href="/darts-scorer" data-app="/scorer">Scorer</a><a href="/darts-training" data-app="/training">Training</a><a href="/checkout">Checkouts</a>
         <a href="#" onclick="goTo('public');loadPublicLeagues();return false">Leagues</a>
         <a href="/about">About</a><a href="/organiser-guide">Organiser guide</a><a href="/login">Sign in</a>
       </div>
@@ -5482,6 +5483,6 @@ if(!navigator.onLine){
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 </script>
 <div style="position:fixed;bottom:6px;right:8px;font-size:.65rem;color:#4a5a4a;opacity:.6;z-index:999;pointer-events:none">v-logout-fix</div>
-<div style="position:fixed;bottom:6px;right:8px;font-family:monospace;font-size:.65rem;color:#34503e;background:#0d1711;padding:2px 6px;border-radius:4px;z-index:9999;pointer-events:none">v70-seo-links</div>
+<div style="position:fixed;bottom:6px;right:8px;font-family:monospace;font-size:.65rem;color:#34503e;background:#0d1711;padding:2px 6px;border-radius:4px;z-index:9999;pointer-events:none">v71-smart-links</div>
 </body>
 </html>
