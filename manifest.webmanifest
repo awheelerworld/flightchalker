@@ -47,10 +47,10 @@
       ]
     },
     {
-      "name": "Leagues",
-      "short_name": "Leagues",
-      "description": "Find and view leagues",
-      "url": "/?leagues=1&source=shortcut",
+      "name": "League team view",
+      "short_name": "Team view",
+      "description": "Choose a league and open your team",
+      "url": "/?pick=1&source=shortcut",
       "icons": [
         {
           "src": "/icon-192.png",
@@ -70,15 +70,16 @@
       ]
     },
     {
-      "name": "My dashboard",
-      "short_name": "Dashboard",
-      "url": "/dashboard?source=shortcut",
+      "name": "Check me out",
+      "short_name": "Checkout",
+      "url": "/checkout?source=shortcut",
       "icons": [
         {
           "src": "/icon-192.png",
           "sizes": "192x192"
         }
-      ]
+      ],
+      "description": "Darts checkout calculator"
     },
     {
       "name": "Party mode",
