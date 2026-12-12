@@ -1057,7 +1057,7 @@ window.addEventListener('load', async function(){
   try{
     const { data:{ session } } = await sb.auth.getSession();
     if(!session){
-      window.location.href = '/login?redirect=/dashboard';
+      window.location.replace('/');   // signed out: show the public homepage (it has the sign-in link)
       return;
     }
     var su = session.user;
