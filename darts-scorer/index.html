@@ -1,1 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Darts Scorer: 501, Cricket, Killer | Flight Chalker</title>
+<meta name="description" content="Free darts scorer for 501, 301, Cricket, Killer, Shanghai and more. Checkout suggestions, voice scoring and tap-the-board entry for one to four players.">
+<meta name="keywords" content="darts scorer, free darts scorer, darts scoring app, darts scoreboard, online darts scorer, 501 darts scorer, cricket darts scorer, killer darts, shanghai darts, halve-it, voice darts scoring, darts checkout suggestions">
+<link rel="canonical" href="https://flightchalker.co.uk/darts-scorer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Darts Scorer: 501, Cricket, Killer | Flight Chalker">
+<meta property="og:description" content="Free darts scorer for 501, Cricket, Killer and more, with checkout suggestions and voice scoring.">
+<meta property="og:url" content="https://flightchalker.co.uk/darts-scorer">
+<meta property="og:site_name" content="Flight Chalker">
+<meta property="og:image" content="https://flightchalker.co.uk/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d1711">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d1711;--surface:#142119;--s2:#252e25;--green:#4a7c59;--gl:#5a9469;--amber:#f2cf4a;--text:#f1efe4;--dim:#9aa090;--border:#34503e;--red:#c0392b}
+@media (prefers-color-scheme: light){:root{--bg:#f4f1e8;--surface:#fff;--s2:#efeadb;--green:#3d7a52;--gl:#2f6a44;--amber:#8a6d00;--text:#222;--dim:#555;--border:#cfc8b4}}
+body{background:var(--bg);color:var(--text);font-family:Barlow,sans-serif;line-height:1.6;font-size:1rem}
+header{background:var(--surface);border-bottom:2px solid var(--green);padding:.8rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.2rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text);text-decoration:none}
+.logo span{color:var(--amber)}
+.btn{display:inline-block;background:var(--s2);border:1px solid var(--green);border-radius:6px;padding:.45rem .9rem;font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);text-decoration:none}
+.btn:hover{border-color:var(--amber);color:var(--amber)}
+main{max-width:760px;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1{font-family:'Barlow Condensed',sans-serif;font-size:2.1rem;font-weight:900;text-transform:uppercase;color:var(--amber);line-height:1.1;margin-bottom:.5rem}
+.lead{color:var(--dim);margin-bottom:1.25rem}
+h2{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;margin:2.2rem 0 .75rem;color:var(--gl)}
+.calc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.1rem}
+.calc label.big{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-size:.85rem;margin-bottom:.35rem}
+#ck-in{width:100%;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:3rem;text-align:center;background:var(--bg);color:var(--text);border:2px solid var(--border);border-radius:10px;padding:.2rem .5rem;min-height:72px}
+#ck-in:focus{outline:none;border-color:var(--amber)}
+.opts{display:flex;gap:1rem 1.5rem;flex-wrap:wrap;margin-top:.9rem}
+.seg{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.seg .t{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-size:.8rem}
+.seg .row{display:flex;gap:.4rem;flex-wrap:wrap}
+.seg button{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;background:var(--s2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:.4rem 1.05rem;min-height:44px;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--amber);color:var(--amber)}
+#ck-out{margin-top:1.1rem}
+.best{background:var(--s2);border:1px solid var(--amber);border-radius:12px;padding:1rem 1.1rem}
+.best .tag{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;color:var(--amber)}
+.best .route{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2rem;line-height:1.15;margin:.15rem 0}
+.best .words{color:var(--dim);font-size:.95rem}
+.pills{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.pill{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.15rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.1rem .6rem;min-width:2.6rem;text-align:center}
+.pill.dbl{border-color:var(--amber);color:var(--amber)}
+.arrow{color:var(--dim)}
+.grp{margin-top:1rem}
+.grp h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gl);font-size:.95rem;margin-bottom:.4rem}
+.alts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.4rem}
+.alt{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.4rem .6rem}
+.more{margin-top:.6rem;background:none;border:1px solid var(--border);color:var(--text);border-radius:999px;padding:.4rem 1rem;min-height:44px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.msg{background:var(--s2);border-left:3px solid var(--amber);border-radius:4px;padding:.7rem .9rem}
+.setup{margin-top:.8rem}
+.setup .alt{display:flex;flex-direction:column;gap:.2rem}
+table.chart{width:100%;border-collapse:collapse;font-size:.98rem}
+table.chart th,table.chart td{text-align:left;padding:.4rem .6rem;border-bottom:1px solid var(--border)}
+table.chart th{color:var(--gl);font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.05em}
+table.chart td.n{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.15rem;width:4.5rem}
+table.chart tr.cl{cursor:pointer}
+table.chart tr.cl:hover td{background:var(--s2)}
+.chartwrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.4rem .6rem;overflow-x:auto}
+details{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:.6rem}
+summary{cursor:pointer;padding:.85rem 1.1rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:.5rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--amber);font-weight:700}
+details[open] summary::after{content:'–'}
+details[open] summary{border-bottom:1px solid var(--border)}
+.body{padding:.9rem 1.1rem 1rem}
+.body p{margin-bottom:.6rem}
+.small{font-size:.82rem;color:var(--dim);margin-top:.7rem}
+.cta{margin-top:1.6rem;background:var(--surface);border:1px solid var(--green);border-radius:12px;padding:1rem 1.1rem}
 
+.hero-cta{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0 .4rem}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff;padding:.7rem 1.3rem;font-size:1rem;min-height:44px}
+.btn.pri:hover{background:var(--gl);color:#fff}
+.btn.sec{padding:.7rem 1.1rem;font-size:1rem;min-height:44px}
+.note{color:var(--dim);font-size:.9rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem;margin:.4rem 0 1rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem;min-width:0}
+.card h3{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--amber);margin-bottom:.25rem}
+.card p{font-size:.93rem;color:var(--text)}
+.tag{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gl);margin-bottom:.15rem}
+main p{margin-bottom:.8rem}
+ul.tick{margin:0 0 1rem 1.2rem}ul.tick li{margin-bottom:.35rem}
+a.in{color:var(--amber)}
+.more{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+</style>
+<link rel="stylesheet" href="/fc-theme.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzAiIGZpbGw9IiNlODQwMmYiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMyIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjE2IiBmaWxsPSIjZTg0MDJmIi8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iOSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjQuNSIgZmlsbD0iI2U4NDAyZiIvPjxsaW5lIHgxPSIzMiIgeTE9IjMyIiB4Mj0iNTQiIHkyPSIxMCIgc3Ryb2tlPSIjMmY2ZmQwIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTUwIDYgTDYwIDQgTDU4IDE0IFoiIGZpbGw9IiMyZjZmZDAiLz48L3N2Zz4=">
+<script src="/fc-consent.js"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WQRGJRFF1Q');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Flight Chalker Darts Scorer", "url": "https://flightchalker.co.uk/darts-scorer", "applicationCategory": "SportsApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "description": "Free darts scorer for 501, 301, Cricket, Killer, Shanghai and more. Checkout suggestions, voice scoring and tap-the-board entry for one to four players.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you score a game of 501?", "acceptedAnswer": {"@type": "Answer", "text": "Each player starts on 501. After every visit of three darts, the total is taken off their score. The first player to reach exactly zero wins, and the last dart must land in a double (or the bullseye). If a visit would take you below zero, or leave you on 1, it is a bust and your score goes back to where it was before the visit."}}, {"@type": "Question", "name": "What does double out mean in darts?", "acceptedAnswer": {"@type": "Answer", "text": "Double out means your final dart must land in a double, or the bullseye, and take your score to exactly zero. The scorer follows this rule in X01 games."}}, {"@type": "Question", "name": "How does Cricket work in darts?", "acceptedAnswer": {"@type": "Answer", "text": "In Cricket you close the numbers 15 to 20 and the Bull by hitting each one three times. A single counts as one mark, a double as two and a treble as three. Once you have closed a number, you score points each time you hit it while your opponent has not closed it."}}, {"@type": "Question", "name": "How do you play Killer in darts?", "acceptedAnswer": {"@type": "Answer", "text": "Each player is given their own number on the board. You throw to find it, then hit its double to become a Killer. Once you are a Killer, hitting your opponents' doubles takes away their lives. The last player with lives left wins."}}, {"@type": "Question", "name": "Do I need an account to use the darts scorer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The scorer needs a free account so your games and stats can be saved. It only takes a minute to join."}}, {"@type": "Question", "name": "Does the darts scorer cost anything?", "acceptedAnswer": {"@type": "Answer", "text": "Flight Chalker is currently free to use."}}, {"@type": "Question", "name": "Can I use it on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The scorer works in your browser on phones, tablets and computers, and you can add Flight Chalker to your home screen to open it like an app."}}]}</script>
+</head>
+<body>
+<header>
+  <a href="/" class="logo">Flight <span>Chalker</span></a>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+    <a class="btn" href="/dashboard">My Dashboard</a>
+    <a class="btn" href="/checkout">Checkouts</a>
+  </div>
+</header>
+<main>
+<h1>Free Darts Scorer</h1>
+<p class="lead">Score 501, 301, Cricket, Killer and more on your phone or tablet, with checkout suggestions, voice scoring and tap-the-board entry.</p>
+<div class="hero-cta"><a class="btn pri" href="/scorer">Play darts now →</a><a class="btn sec" href="/checkout">Checkout calculator</a></div>
+<p class="note">You need a free account to use the scorer, so your games and stats are saved. <a class="in" href="/login?redirect=/scorer">Sign in</a> or <a class="in" href="/join">create an account</a>.</p>
+
+<h2>Keep score for any darts game</h2>
+<p>Flight Chalker's darts scorer does the maths for you, so you can keep your eyes on the board. It works on a phone, tablet or computer, for one to four players, at home, in the pub or at league night.</p>
+<div class="grid2"><div class="card"><h3>X01</h3><p>301, 501, 701, 1001 or your own starting score. Count down to zero and finish on a double.</p></div><div class="card"><h3>Cricket</h3><p>Close 15 to 20 and the Bull by hitting each three times, then score on the numbers you have closed.</p></div><div class="card"><h3>Cut-Throat Cricket</h3><p>Cricket where your points land on your opponents. Close everything and keep the lowest score to win.</p></div><div class="card"><h3>No-Score Cricket</h3><p>Cricket with no scoring: just race to close 15 to 20 and the Bull first.</p></div><div class="card"><h3>Killer</h3><p>Hit your own double to become a Killer, then take lives from opponents by hitting their doubles. Choose 1 to 5 lives.</p></div><div class="card"><h3>Shanghai</h3><p>Seven rounds on the numbers 1 to 7. Hit a single, double and treble in one turn for an instant win.</p></div><div class="card"><h3>Halve-It</h3><p>Score on each round's target, but miss with all three darts and your score is halved.</p></div><div class="card"><h3>Count-Up</h3><p>Eight rounds. Add up all three darts every turn and the highest total wins.</p></div><div class="card"><h3>Baseball</h3><p>Nine innings with a target number each. Singles, doubles and trebles score 1, 2 or 3 runs.</p></div><div class="card"><h3>Fives (51 by 5s)</h3><p>Only turns that total a multiple of 5 score, and you score the total divided by 5. First to 51 wins.</p></div></div>
+
+<h2>What the darts scorer does</h2>
+<ul class="tick">
+<li><b>Checkout suggestions.</b> When you are within range of finishing, the scorer shows a route to the double. For the full list, use the <a class="in" href="/checkout">darts checkout calculator</a>.</li>
+<li><b>Voice scoring.</b> Say the score out loud, such as "one hundred and forty", and the scorer enters it. You get a few seconds to cancel before it counts, so a misheard number is easy to stop.</li>
+<li><b>Tap-the-board entry.</b> Tap the dart you hit on an on-screen dartboard instead of typing a total, which also lets the scorer keep per-dart stats.</li>
+<li><b>Score caller.</b> Switch on the caller and your scores are read out as you play.</li>
+<li><b>Colour schemes.</b> Choose Classic, Neon, Arcade or Dartboard, or build your own colour scheme.</li>
+<li><b>Celebrations.</b> Win and 180 celebrations are on by default and easy to switch off.</li>
+</ul>
+
+<h2>Built for league darts</h2>
+<p>The scorer is part of Flight Chalker, a free platform for darts leagues and players. League organisers get fixtures, results and public league tables, and players get stats and badges. See how to <a class="in" href="/organiser-guide">run a darts league</a>, or find your game in the <a class="in" href="/?leagues=1">public leagues</a> list.</p>
+
+<h2>Practise between matches</h2>
+<p>Try the <a class="in" href="/darts-training">darts training zone</a> for checkout practice, around the clock, Bob's 27 and doubles drills.</p>
+<h2>Common questions</h2>
+<details><summary>How do you score a game of 501?</summary><div class="body"><p>Each player starts on 501. After every visit of three darts, the total is taken off their score. The first player to reach exactly zero wins, and the last dart must land in a double (or the bullseye). If a visit would take you below zero, or leave you on 1, it is a bust and your score goes back to where it was before the visit.</p></div></details>
+<details><summary>What does double out mean in darts?</summary><div class="body"><p>Double out means your final dart must land in a double, or the bullseye, and take your score to exactly zero. The scorer follows this rule in X01 games.</p></div></details>
+<details><summary>How does Cricket work in darts?</summary><div class="body"><p>In Cricket you close the numbers 15 to 20 and the Bull by hitting each one three times. A single counts as one mark, a double as two and a treble as three. Once you have closed a number, you score points each time you hit it while your opponent has not closed it.</p></div></details>
+<details><summary>How do you play Killer in darts?</summary><div class="body"><p>Each player is given their own number on the board. You throw to find it, then hit its double to become a Killer. Once you are a Killer, hitting your opponents' doubles takes away their lives. The last player with lives left wins.</p></div></details>
+<details><summary>Do I need an account to use the darts scorer?</summary><div class="body"><p>Yes. The scorer needs a free account so your games and stats can be saved. It only takes a minute to join.</p></div></details>
+<details><summary>Does the darts scorer cost anything?</summary><div class="body"><p>Flight Chalker is currently free to use.</p></div></details>
+<details><summary>Can I use it on my phone?</summary><div class="body"><p>Yes. The scorer works in your browser on phones, tablets and computers, and you can add Flight Chalker to your home screen to open it like an app.</p></div></details>
+
+<div class="cta">
+  <b>More from Flight Chalker</b>
+  <div class="more">
+    <a class="btn" href="/darts-scorer">Darts scorer</a>
+    <a class="btn" href="/darts-training">Darts training</a>
+    <a class="btn" href="/checkout">Checkout calculator</a>
+    <a class="btn" href="/organiser-guide">Run a darts league</a>
+    <a class="btn" href="/about">About</a>
+  </div>
+</div>
+</main>
+</body>
+</html>
