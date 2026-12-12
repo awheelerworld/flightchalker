@@ -36,6 +36,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://flightchalker.co.uk/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://flightchalker.co.uk/login</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -49,5 +54,8 @@
     <loc>https://flightchalker.co.uk/privacy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://flightchalker.co.uk/checkout</loc>
   </url>
 </urlset>
