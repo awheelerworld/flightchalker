@@ -47,6 +47,18 @@
       ]
     },
     {
+      "name": "Leagues",
+      "short_name": "Leagues",
+      "description": "Find and view leagues",
+      "url": "/?leagues=1&source=shortcut",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Training Zone",
       "short_name": "Training",
       "url": "/training?source=shortcut",
@@ -58,9 +70,9 @@
       ]
     },
     {
-      "name": "Party mode",
-      "short_name": "Party",
-      "url": "/party?source=shortcut",
+      "name": "My dashboard",
+      "short_name": "Dashboard",
+      "url": "/dashboard?source=shortcut",
       "icons": [
         {
           "src": "/icon-192.png",
@@ -69,9 +81,9 @@
       ]
     },
     {
-      "name": "My dashboard",
-      "short_name": "Dashboard",
-      "url": "/dashboard?source=shortcut",
+      "name": "Party mode",
+      "short_name": "Party",
+      "url": "/party?source=shortcut",
       "icons": [
         {
           "src": "/icon-192.png",
