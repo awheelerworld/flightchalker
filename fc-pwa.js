@@ -3,11 +3,26 @@
   try{ if('serviceWorker' in navigator) window.addEventListener('load',function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }); }catch(e){}
   var standalone=false;
   try{ standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true; }catch(e){}
+  var deferred=null;
+  var ua0=navigator.userAgent||'', ios0=/iphone|ipad|ipod/i.test(ua0)||(/macintosh/i.test(ua0)&&navigator.maxTouchPoints>1);
+  // Used by the "Add to home screen" card on the dashboard (works on every page that loads this file)
+  window.fcPwa={
+    installed:function(){return standalone;},
+    ios:function(){return ios0;},
+    canPrompt:function(){return !!deferred;},
+    install:function(){
+      if(!deferred)return Promise.resolve('manual');
+      var d=deferred; d.prompt();
+      return d.userChoice.then(function(c){deferred=null; try{window.dispatchEvent(new Event('fcpwa'));}catch(e){} return c&&c.outcome||'done';});
+    }
+  };
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; try{window.dispatchEvent(new Event('fcpwa'));}catch(x){} });
+  window.addEventListener('appinstalled',function(){ standalone=true; deferred=null; try{window.dispatchEvent(new Event('fcpwa'));}catch(e){} });
   if(standalone)return;
   var path=location.pathname.replace(/\/index\.html$/,'/');
-  if(path!=='/')return;                                   // only ever offer the banner on the homepage
+  if(path!=='/')return;                                   // the pop-up banner only ever shows on the homepage
   try{ var d=parseInt(localStorage.getItem('fc_pwa_dismiss')||'0',10); if(d&&Date.now()-d<30*864e5)return; }catch(e){}
-  var deferred=null,shown=false;
+  var shown=false;
   function hide(remember){ var b=document.getElementById('fc-pwa-bar'); if(b)b.remove(); if(remember){try{localStorage.setItem('fc_pwa_dismiss',String(Date.now()));}catch(e){}} }
   function show(html,onInstall){
     if(shown||document.getElementById('fc-pwa-bar'))return; shown=true;
@@ -21,7 +36,6 @@
     var go=document.getElementById('fc-pwa-go'); if(go)go.onclick=onInstall;
   }
   window.addEventListener('beforeinstallprompt',function(e){
-    e.preventDefault(); deferred=e;
     setTimeout(function(){ show('📲 <b>Install Flight Chalker</b> on your phone for one-tap access to scoring and your league.',function(){
       if(!deferred)return; deferred.prompt(); deferred.userChoice.then(function(){deferred=null;hide(false);}); }); },2500);
   });
