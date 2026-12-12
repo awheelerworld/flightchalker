@@ -567,6 +567,10 @@ html{scroll-behavior:smooth}
 .season-selector select{border-radius:10px !important;min-height:40px;background:var(--surface) !important;border:1.5px solid #3d5646 !important}
 .league-table{width:100%;min-width:720px;border-collapse:collapse;font-variant-numeric:tabular-nums}
 #pub-table-wrap,#tab-table .tc{overflow-x:auto}
+.league-table .my-team-link{background:none;border:0;padding:6px 0;margin:0;font:inherit;color:var(--amber);cursor:pointer;text-align:left;display:inline-flex;align-items:center;gap:.6rem;flex-wrap:wrap;min-height:44px}
+.league-table .my-team-link:hover .mt-go{background:var(--amber);color:#141814}
+.league-table .mt-go{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--amber);border-radius:999px;padding:2px 9px;color:var(--amber)}
+
 .league-table th{font-size:14px !important;font-weight:500 !important;color:#8fa496 !important;padding:14px 12px !important;text-align:left;border-bottom:none !important}
 .league-table th.num,.league-table td.num{text-align:right}
 .league-table td{padding:16px 12px !important;border-top:1px solid var(--s3) !important;border-bottom:none !important}
@@ -5145,6 +5149,20 @@ function swPublic(name){
   if(name==='pub-notices')loadPublicNotices();
 }
 
+// ── "Your team" shortcut on the public league table ──────────────────────────
+// Which teams does this person belong to? (signed-in account: captain / member / linked player; or a team PIN session)
+async function fcMyTeamIds(){
+  var ids={};
+  try{var s=JSON.parse(localStorage.getItem('mld_session')||'null');if(s&&s.team&&s.team.id)ids[s.team.id]=1;}catch(e){}
+  try{if(window.supabase){(await getMyTeams()).forEach(function(t){ids[t.id]=1;});}}catch(e){}
+  return ids;
+}
+async function fcOpenMyTeam(teamId){
+  try{
+    var ok=await loadTeamById(teamId);
+    if(!ok)toast('Could not open that team just now - please try again.',true);
+  }catch(e){fcLogError('fcOpenMyTeam',e,false);toast('Could not open that team just now - please try again.',true);}
+}
 async function loadPublicTable(){
   var wrap=document.getElementById('pub-table-wrap');
   wrap.innerHTML='<div class="lh"><span class="spin"></span> Loading…</div>';
@@ -5165,12 +5183,15 @@ async function loadPublicTable(){
       var gl=tM.reduce(function(a,m){return a+m.losses;},0);
       var pts=tablePts(publicLeague,wins,draws,losses2,gw)+(byeCountsP[t.id]||0)*(publicLeague.points_bye||0);
       var form=tM.slice().sort(function(a,b){return a.match_date<b.match_date?1:-1;}).slice(0,5).map(function(m){return m.wins>m.losses?'w':(m.wins===m.losses?'d':'l');}).reverse();
-      return{name:t.team_name,played,wins,draws,losses:losses2,gw,gl,gd:gw-gl,pts,form};
+      return{id:t.id,name:t.team_name,played,wins,draws,losses:losses2,gw,gl,gd:gw-gl,pts,form};
     });
     tableData.sort(function(a,b){return b.pts-a.pts||(b.gd-a.gd)||(b.gw-a.gw);});
     var html='<table class="league-table"><thead><tr><th class="pos">#</th><th>Team</th><th class="num">P</th><th class="num">W</th><th class="num">D</th><th class="num">L</th><th class="num">GW</th><th class="num">GL</th><th class="num">GD</th><th class="num">Pts</th><th>Form</th></tr></thead><tbody>';
+    var myIds=await fcMyTeamIds();   // teams this person looks after (account) or is logged into (PIN)
     tableData.forEach(function(t,i){
-      html+='<tr><td class="pos"><span class="pos-c">'+(i+1)+'</span></td><td class="team-name">'+esc(t.name)+'</td>'
+      var mine=!!myIds[t.id];
+      html+='<tr'+(mine?' class="my-team"':'')+'><td class="pos"><span class="pos-c">'+(i+1)+'</span></td><td class="team-name">'
+        +(mine?'<button type="button" class="my-team-link" onclick="fcOpenMyTeam(&quot;'+t.id+'&quot;)" title="Open your team view">'+esc(t.name)+' <span class="mt-go">Your team \u203a</span></button>':esc(t.name))+'</td>'
         +'<td class="num">'+t.played+'</td><td class="num">'+t.wins+'</td><td class="num">'+t.draws+'</td><td class="num">'+t.losses+'</td>'
         +'<td class="num">'+t.gw+'</td><td class="num">'+t.gl+'</td>'
         +'<td class="num" style="color:'+(t.gd>0?'var(--gl)':t.gd<0?'var(--red)':'var(--dim)')+'">'+( t.gd>0?'+':'')+t.gd+'</td>'
@@ -5460,6 +5481,6 @@ if(!navigator.onLine){
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 </script>
 <div style="position:fixed;bottom:6px;right:8px;font-size:.65rem;color:#4a5a4a;opacity:.6;z-index:999;pointer-events:none">v-logout-fix</div>
-<div style="position:fixed;bottom:6px;right:8px;font-family:monospace;font-size:.65rem;color:#34503e;background:#0d1711;padding:2px 6px;border-radius:4px;z-index:9999;pointer-events:none">v66-app-calendar</div>
+<div style="position:fixed;bottom:6px;right:8px;font-family:monospace;font-size:.65rem;color:#34503e;background:#0d1711;padding:2px 6px;border-radius:4px;z-index:9999;pointer-events:none">v67-my-team-link</div>
 </body>
 </html>
