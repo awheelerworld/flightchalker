@@ -1,1 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darts Practice Drills and Training Games | Flight Chalker</title>
+<meta name="description" content="Darts practice drills: checkout practice, around the clock, Bob's 27, doubles and trebles training, plus a CPU opponent. Free to use on phone or tablet.">
+<meta name="keywords" content="darts training, darts practice drills, darts checkout practice, around the clock darts, Bob's 27, doubles practice darts, trebles practice, play darts against computer, darts training app">
+<link rel="canonical" href="https://flightchalker.co.uk/darts-training">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Darts Practice Drills and Training Games | Flight Chalker">
+<meta property="og:description" content="Darts training drills: checkout practice, around the clock, Bob's 27, doubles and trebles, plus a CPU match.">
+<meta property="og:url" content="https://flightchalker.co.uk/darts-training">
+<meta property="og:site_name" content="Flight Chalker">
+<meta property="og:image" content="https://flightchalker.co.uk/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d1711">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d1711;--surface:#142119;--s2:#252e25;--green:#4a7c59;--gl:#5a9469;--amber:#f2cf4a;--text:#f1efe4;--dim:#9aa090;--border:#34503e;--red:#c0392b}
+@media (prefers-color-scheme: light){:root{--bg:#f4f1e8;--surface:#fff;--s2:#efeadb;--green:#3d7a52;--gl:#2f6a44;--amber:#8a6d00;--text:#222;--dim:#555;--border:#cfc8b4}}
+body{background:var(--bg);color:var(--text);font-family:Barlow,sans-serif;line-height:1.6;font-size:1rem}
+header{background:var(--surface);border-bottom:2px solid var(--green);padding:.8rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.2rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text);text-decoration:none}
+.logo span{color:var(--amber)}
+.btn{display:inline-block;background:var(--s2);border:1px solid var(--green);border-radius:6px;padding:.45rem .9rem;font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);text-decoration:none}
+.btn:hover{border-color:var(--amber);color:var(--amber)}
+main{max-width:760px;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1{font-family:'Barlow Condensed',sans-serif;font-size:2.1rem;font-weight:900;text-transform:uppercase;color:var(--amber);line-height:1.1;margin-bottom:.5rem}
+.lead{color:var(--dim);margin-bottom:1.25rem}
+h2{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;margin:2.2rem 0 .75rem;color:var(--gl)}
+.calc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.1rem}
+.calc label.big{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-size:.85rem;margin-bottom:.35rem}
+#ck-in{width:100%;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:3rem;text-align:center;background:var(--bg);color:var(--text);border:2px solid var(--border);border-radius:10px;padding:.2rem .5rem;min-height:72px}
+#ck-in:focus{outline:none;border-color:var(--amber)}
+.opts{display:flex;gap:1rem 1.5rem;flex-wrap:wrap;margin-top:.9rem}
+.seg{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.seg .t{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-size:.8rem}
+.seg .row{display:flex;gap:.4rem;flex-wrap:wrap}
+.seg button{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;background:var(--s2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:.4rem 1.05rem;min-height:44px;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--amber);color:var(--amber)}
+#ck-out{margin-top:1.1rem}
+.best{background:var(--s2);border:1px solid var(--amber);border-radius:12px;padding:1rem 1.1rem}
+.best .tag{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;color:var(--amber)}
+.best .route{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2rem;line-height:1.15;margin:.15rem 0}
+.best .words{color:var(--dim);font-size:.95rem}
+.pills{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.pill{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.15rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.1rem .6rem;min-width:2.6rem;text-align:center}
+.pill.dbl{border-color:var(--amber);color:var(--amber)}
+.arrow{color:var(--dim)}
+.grp{margin-top:1rem}
+.grp h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gl);font-size:.95rem;margin-bottom:.4rem}
+.alts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.4rem}
+.alt{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.4rem .6rem}
+.more{margin-top:.6rem;background:none;border:1px solid var(--border);color:var(--text);border-radius:999px;padding:.4rem 1rem;min-height:44px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.msg{background:var(--s2);border-left:3px solid var(--amber);border-radius:4px;padding:.7rem .9rem}
+.setup{margin-top:.8rem}
+.setup .alt{display:flex;flex-direction:column;gap:.2rem}
+table.chart{width:100%;border-collapse:collapse;font-size:.98rem}
+table.chart th,table.chart td{text-align:left;padding:.4rem .6rem;border-bottom:1px solid var(--border)}
+table.chart th{color:var(--gl);font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.05em}
+table.chart td.n{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.15rem;width:4.5rem}
+table.chart tr.cl{cursor:pointer}
+table.chart tr.cl:hover td{background:var(--s2)}
+.chartwrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.4rem .6rem;overflow-x:auto}
+details{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:.6rem}
+summary{cursor:pointer;padding:.85rem 1.1rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:.5rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--amber);font-weight:700}
+details[open] summary::after{content:'–'}
+details[open] summary{border-bottom:1px solid var(--border)}
+.body{padding:.9rem 1.1rem 1rem}
+.body p{margin-bottom:.6rem}
+.small{font-size:.82rem;color:var(--dim);margin-top:.7rem}
+.cta{margin-top:1.6rem;background:var(--surface);border:1px solid var(--green);border-radius:12px;padding:1rem 1.1rem}
 
+.hero-cta{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0 .4rem}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff;padding:.7rem 1.3rem;font-size:1rem;min-height:44px}
+.btn.pri:hover{background:var(--gl);color:#fff}
+.btn.sec{padding:.7rem 1.1rem;font-size:1rem;min-height:44px}
+.note{color:var(--dim);font-size:.9rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem;margin:.4rem 0 1rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem;min-width:0}
+.card h3{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--amber);margin-bottom:.25rem}
+.card p{font-size:.93rem;color:var(--text)}
+.tag{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gl);margin-bottom:.15rem}
+main p{margin-bottom:.8rem}
+ul.tick{margin:0 0 1rem 1.2rem}ul.tick li{margin-bottom:.35rem}
+a.in{color:var(--amber)}
+.more{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+</style>
+<link rel="stylesheet" href="/fc-theme.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzAiIGZpbGw9IiNlODQwMmYiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMyIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjE2IiBmaWxsPSIjZTg0MDJmIi8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iOSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjQuNSIgZmlsbD0iI2U4NDAyZiIvPjxsaW5lIHgxPSIzMiIgeTE9IjMyIiB4Mj0iNTQiIHkyPSIxMCIgc3Ryb2tlPSIjMmY2ZmQwIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTUwIDYgTDYwIDQgTDU4IDE0IFoiIGZpbGw9IiMyZjZmZDAiLz48L3N2Zz4=">
+<script src="/fc-consent.js"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WQRGJRFF1Q');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Flight Chalker Darts Training Zone", "url": "https://flightchalker.co.uk/darts-training", "applicationCategory": "SportsApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "description": "Darts practice drills: checkout practice, around the clock, Bob's 27, doubles and trebles training, plus a CPU opponent. Free to use on phone or tablet.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How can I improve my darts checkouts?", "acceptedAnswer": {"@type": "Answer", "text": "Learn two or three routes for the scores you leave most often, and build them around the doubles you hit best. The checkout calculator shows every route for any score, and the Checkout Randomiser gives you random targets from 2 to 170 to practise."}}, {"@type": "Question", "name": "What is Bob's 27?", "acceptedAnswer": {"@type": "Answer", "text": "Bob's 27 is a doubles practice game. You start on 27 points and work through the doubles. Hit a double and you add its value, miss it and you lose that amount. The aim is to get through all 20 doubles without running out of points."}}, {"@type": "Question", "name": "What is Around the Clock in darts?", "acceptedAnswer": {"@type": "Answer", "text": "Around the Clock is an accuracy game. You hit the numbers 1 through 20 in order, then the bullseye, and count how many darts it takes. The fewer, the better."}}, {"@type": "Question", "name": "Can I practise against a computer player?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The CPU Opponent plays you at 501 or 301 and you can set its skill level."}}, {"@type": "Question", "name": "Do I need an account to use the Training Zone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A free account is needed so your progress can be saved."}}, {"@type": "Question", "name": "Does the Training Zone cost anything?", "acceptedAnswer": {"@type": "Answer", "text": "Flight Chalker is currently free to use."}}]}</script>
+</head>
+<body>
+<header>
+  <a href="/" class="logo">Flight <span>Chalker</span></a>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+    <a class="btn" href="/dashboard">My Dashboard</a>
+    <a class="btn" href="/checkout">Checkouts</a>
+  </div>
+</header>
+<main>
+<h1>Darts Training Zone</h1>
+<p class="lead">Practise your checkouts, doubles and trebles with drills like Around the Clock and Bob's 27, or play a match against the computer.</p>
+<div class="hero-cta"><a class="btn pri" href="/training">Start training →</a><a class="btn sec" href="/checkout">Checkout calculator</a></div>
+<p class="note">You need a free account to use the Training Zone, so your progress is saved. <a class="in" href="/login?redirect=/training">Sign in</a> or <a class="in" href="/join">create an account</a>.</p>
+
+<h2>Darts practice drills</h2>
+<p>The Flight Chalker Training Zone gives you focused darts practice, whether you want to sharpen your checkouts, tighten up on the doubles or simply play a match against the computer. It runs in your browser on a phone, tablet or computer.</p>
+<div class="grid2"><div class="card"><span class="tag">Finishing</span><h3>Checkout Randomiser</h3><p>You get a random checkout between 2 and 170, with suggested routes, so you practise finishing the way it comes up in a real leg.</p></div><div class="card"><span class="tag">Accuracy</span><h3>Around the Clock</h3><p>Hit 1 through 20 in order, then the bullseye. Count your darts and try to beat your best.</p></div><div class="card"><span class="tag">Doubles</span><h3>Bob's 27</h3><p>Start with 27 points. Hit each double to score, miss and lose that amount. Try to survive all 20 doubles.</p></div><div class="card"><span class="tag">Doubles</span><h3>Doubles Practice</h3><p>Focus on one double or cycle through all 20, and track your hit rate for the session.</p></div><div class="card"><span class="tag">Scoring</span><h3>Trebles Practice</h3><p>Drill your treble accuracy on any segment. Trebles are where big scores come from.</p></div><div class="card"><span class="tag">Match play</span><h3>CPU Opponent</h3><p>Race a computer player at 501 or 301. Pick their skill level and play head to head, with nobody else needed.</p></div></div>
+
+<h2>Practise the way that suits you</h2>
+<ul class="tick">
+<li><b>Voice score entry.</b> Say what you scored instead of typing it, in the CPU match and the drills. You get a few seconds to cancel before it counts.</li>
+<li><b>Tap-the-board entry.</b> Tap the dart you hit on an on-screen dartboard to record each dart.</li>
+<li><b>Skill levels.</b> Choose how strong the computer player is, so the match is a real test whatever your standard.</li>
+<li><b>Tips and FAQ.</b> Fixes for common problems, such as darts flying too high, drifting off line or bouncing out.</li>
+</ul>
+
+<h2>Where to start</h2>
+<p>If you are new to finishing, open the <a class="in" href="/checkout">darts checkout calculator</a> to see the routes for any score, then use the Checkout Randomiser to practise them. Once your doubles are solid, play a match in the <a class="in" href="/darts-scorer">darts scorer</a> and see how it holds up.</p>
+<h2>Common questions</h2>
+<details><summary>How can I improve my darts checkouts?</summary><div class="body"><p>Learn two or three routes for the scores you leave most often, and build them around the doubles you hit best. The checkout calculator shows every route for any score, and the Checkout Randomiser gives you random targets from 2 to 170 to practise.</p></div></details>
+<details><summary>What is Bob's 27?</summary><div class="body"><p>Bob's 27 is a doubles practice game. You start on 27 points and work through the doubles. Hit a double and you add its value, miss it and you lose that amount. The aim is to get through all 20 doubles without running out of points.</p></div></details>
+<details><summary>What is Around the Clock in darts?</summary><div class="body"><p>Around the Clock is an accuracy game. You hit the numbers 1 through 20 in order, then the bullseye, and count how many darts it takes. The fewer, the better.</p></div></details>
+<details><summary>Can I practise against a computer player?</summary><div class="body"><p>Yes. The CPU Opponent plays you at 501 or 301 and you can set its skill level.</p></div></details>
+<details><summary>Do I need an account to use the Training Zone?</summary><div class="body"><p>Yes. A free account is needed so your progress can be saved.</p></div></details>
+<details><summary>Does the Training Zone cost anything?</summary><div class="body"><p>Flight Chalker is currently free to use.</p></div></details>
+
+<div class="cta">
+  <b>More from Flight Chalker</b>
+  <div class="more">
+    <a class="btn" href="/darts-scorer">Darts scorer</a>
+    <a class="btn" href="/darts-training">Darts training</a>
+    <a class="btn" href="/checkout">Checkout calculator</a>
+    <a class="btn" href="/organiser-guide">Run a darts league</a>
+    <a class="btn" href="/about">About</a>
+  </div>
+</div>
+</main>
+</body>
+</html>
