@@ -1,1 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darts Checkout Calculator and Chart (2 to 170) — Flight Chalker</title>
+<meta name="description" content="Free darts checkout calculator. Type the score you have left and see every way to finish, with the suggested route first. Includes the full 170 to 2 checkout chart.">
+<link rel="canonical" href="https://flightchalker.co.uk/checkout">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Darts Checkout Calculator and Chart — Flight Chalker">
+<meta property="og:description" content="Type the score you have left and see every way to finish, with the full 170 to 2 checkout chart.">
+<meta property="og:url" content="https://flightchalker.co.uk/checkout">
+<meta property="og:site_name" content="Flight Chalker">
+<meta property="og:image" content="https://flightchalker.co.uk/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d1711">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d1711;--surface:#142119;--s2:#252e25;--green:#4a7c59;--gl:#5a9469;--amber:#f2cf4a;--text:#f1efe4;--dim:#9aa090;--border:#34503e;--red:#c0392b}
+@media (prefers-color-scheme: light){:root{--bg:#f4f1e8;--surface:#fff;--s2:#efeadb;--green:#3d7a52;--gl:#2f6a44;--amber:#8a6d00;--text:#222;--dim:#555;--border:#cfc8b4}}
+body{background:var(--bg);color:var(--text);font-family:Barlow,sans-serif;line-height:1.6;font-size:1rem}
+header{background:var(--surface);border-bottom:2px solid var(--green);padding:.8rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.2rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text);text-decoration:none}
+.logo span{color:var(--amber)}
+.btn{display:inline-block;background:var(--s2);border:1px solid var(--green);border-radius:6px;padding:.45rem .9rem;font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);text-decoration:none}
+.btn:hover{border-color:var(--amber);color:var(--amber)}
+main{max-width:760px;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1{font-family:'Barlow Condensed',sans-serif;font-size:2.1rem;font-weight:900;text-transform:uppercase;color:var(--amber);line-height:1.1;margin-bottom:.5rem}
+.lead{color:var(--dim);margin-bottom:1.25rem}
+h2{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;margin:2.2rem 0 .75rem;color:var(--gl)}
+.calc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.1rem}
+.calc label.big{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-size:.85rem;margin-bottom:.35rem}
+#ck-in{width:100%;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:3rem;text-align:center;background:var(--bg);color:var(--text);border:2px solid var(--border);border-radius:10px;padding:.2rem .5rem;min-height:72px}
+#ck-in:focus{outline:none;border-color:var(--amber)}
+.opts{display:flex;gap:1rem 1.5rem;flex-wrap:wrap;margin-top:.9rem}
+.seg{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.seg .t{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-size:.8rem}
+.seg .row{display:flex;gap:.4rem;flex-wrap:wrap}
+.seg button{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;background:var(--s2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:.4rem 1.05rem;min-height:44px;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--amber);color:var(--amber)}
+#ck-out{margin-top:1.1rem}
+.best{background:var(--s2);border:1px solid var(--amber);border-radius:12px;padding:1rem 1.1rem}
+.best .tag{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;color:var(--amber)}
+.best .route{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2rem;line-height:1.15;margin:.15rem 0}
+.best .words{color:var(--dim);font-size:.95rem}
+.pills{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.pill{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.15rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.1rem .6rem;min-width:2.6rem;text-align:center}
+.pill.dbl{border-color:var(--amber);color:var(--amber)}
+.arrow{color:var(--dim)}
+.grp{margin-top:1rem}
+.grp h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gl);font-size:.95rem;margin-bottom:.4rem}
+.alts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.4rem}
+.alt{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.4rem .6rem}
+.more{margin-top:.6rem;background:none;border:1px solid var(--border);color:var(--text);border-radius:999px;padding:.4rem 1rem;min-height:44px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.msg{background:var(--s2);border-left:3px solid var(--amber);border-radius:4px;padding:.7rem .9rem}
+.setup{margin-top:.8rem}
+.setup .alt{display:flex;flex-direction:column;gap:.2rem}
+table.chart{width:100%;border-collapse:collapse;font-size:.98rem}
+table.chart th,table.chart td{text-align:left;padding:.4rem .6rem;border-bottom:1px solid var(--border)}
+table.chart th{color:var(--gl);font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.05em}
+table.chart td.n{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.15rem;width:4.5rem}
+table.chart tr.cl{cursor:pointer}
+table.chart tr.cl:hover td{background:var(--s2)}
+.chartwrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.4rem .6rem;overflow-x:auto}
+details{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:.6rem}
+summary{cursor:pointer;padding:.85rem 1.1rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:.5rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--amber);font-weight:700}
+details[open] summary::after{content:'–'}
+details[open] summary{border-bottom:1px solid var(--border)}
+.body{padding:.9rem 1.1rem 1rem}
+.body p{margin-bottom:.6rem}
+.small{font-size:.82rem;color:var(--dim);margin-top:.7rem}
+.cta{margin-top:1.6rem;background:var(--surface);border:1px solid var(--green);border-radius:12px;padding:1rem 1.1rem}
+</style>
+<link rel="stylesheet" href="/fc-theme.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzAiIGZpbGw9IiNlODQwMmYiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMyIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjE2IiBmaWxsPSIjZTg0MDJmIi8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iOSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjQuNSIgZmlsbD0iI2U4NDAyZiIvPjxsaW5lIHgxPSIzMiIgeTE9IjMyIiB4Mj0iNTQiIHkyPSIxMCIgc3Ryb2tlPSIjMmY2ZmQwIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTUwIDYgTDYwIDQgTDU4IDE0IFoiIGZpbGw9IiMyZjZmZDAiLz48L3N2Zz4=">
+<script src="/fc-consent.js"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WQRGJRFF1Q');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the highest checkout in darts?","acceptedAnswer":{"@type":"Answer","text":"170, finished with treble 20, treble 20 and the bullseye."}},
+{"@type":"Question","name":"Which scores cannot be checked out with three darts?","acceptedAnswer":{"@type":"Answer","text":"With a double finish, 169, 168, 166, 165, 163, 162 and 159 cannot be checked out with three darts."}},
+{"@type":"Question","name":"What does double out mean in darts?","acceptedAnswer":{"@type":"Answer","text":"Double out means your last dart must land in a double (or the bullseye, which counts as a double 25) and take your score to exactly zero."}}]}</script>
+</head>
+<body>
+<header>
+  <a href="/" class="logo">Flight <span>Chalker</span></a>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+    <a class="btn" href="/dashboard">My Dashboard</a>
+    <a class="btn" href="/scorer">Play Darts →</a>
+  </div>
+</header>
+<main>
+<h1>Darts Checkout Calculator</h1>
+<p class="lead">Type the score you have left and see the ways to finish. The suggested route comes first, then every other option.</p>
 
+<div class="calc">
+  <label class="big" for="ck-in">Score left</label>
+  <input id="ck-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="e.g. 96" autocomplete="off" aria-describedby="ck-out">
+  <div class="opts">
+    <div class="seg"><span class="t">Darts in hand</span><div class="row" id="ck-darts">
+      <button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="true">3</button></div></div>
+    <div class="seg"><span class="t">Finish</span><div class="row" id="ck-mode">
+      <button type="button" data-v="double" aria-pressed="true">Double out</button><button type="button" data-v="straight" aria-pressed="false">Straight out</button><button type="button" data-v="master" aria-pressed="false">Master out</button></div></div>
+  </div>
+  <div id="ck-out" aria-live="polite"></div>
+</div>
+<p class="small">Key: S = single, D = double, T = treble. 25 is the outer bull and Bull is the bullseye (50, a double). Setup darts are listed high to low, so you can throw them in any order you like.</p>
+
+<div class="cta">
+  <b>Scoring a match?</b> The Flight Chalker scorer shows a checkout route after every dart. <a class="btn" href="/scorer" style="margin-left:.4rem">Open the scorer</a>
+</div>
+
+<h2>Darts checkout chart (170 to 2)</h2>
+<p class="lead">The suggested double-out route for every finishable score. Tap a row to open it in the calculator.</p>
+<div class="chartwrap"><table class="chart">
+<thead><tr><th>Score</th><th>Suggested checkout</th></tr></thead>
+<tbody>
+<tr class="cl" data-s="170"><td class="n">170</td><td>T20 · T20 · Bull</td></tr>
+<tr class="cl" data-s="167"><td class="n">167</td><td>T20 · T19 · Bull</td></tr>
+<tr class="cl" data-s="164"><td class="n">164</td><td>T20 · T18 · Bull</td></tr>
+<tr class="cl" data-s="161"><td class="n">161</td><td>T20 · T17 · Bull</td></tr>
+<tr class="cl" data-s="160"><td class="n">160</td><td>T20 · T20 · D20</td></tr>
+<tr class="cl" data-s="158"><td class="n">158</td><td>T19 · T17 · Bull</td></tr>
+<tr class="cl" data-s="157"><td class="n">157</td><td>T20 · T19 · D20</td></tr>
+<tr class="cl" data-s="156"><td class="n">156</td><td>T20 · T20 · D18</td></tr>
+<tr class="cl" data-s="155"><td class="n">155</td><td>T18 · T17 · Bull</td></tr>
+<tr class="cl" data-s="154"><td class="n">154</td><td>T20 · T18 · D20</td></tr>
+<tr class="cl" data-s="153"><td class="n">153</td><td>T20 · T19 · D18</td></tr>
+<tr class="cl" data-s="152"><td class="n">152</td><td>T20 · T20 · D16</td></tr>
+<tr class="cl" data-s="151"><td class="n">151</td><td>T20 · T17 · D20</td></tr>
+<tr class="cl" data-s="150"><td class="n">150</td><td>T20 · Bull · D20</td></tr>
+<tr class="cl" data-s="149"><td class="n">149</td><td>T20 · T19 · D16</td></tr>
+<tr class="cl" data-s="148"><td class="n">148</td><td>T19 · T17 · D20</td></tr>
+<tr class="cl" data-s="147"><td class="n">147</td><td>T19 · Bull · D20</td></tr>
+<tr class="cl" data-s="146"><td class="n">146</td><td>T20 · T18 · D16</td></tr>
+<tr class="cl" data-s="145"><td class="n">145</td><td>T18 · T17 · D20</td></tr>
+<tr class="cl" data-s="144"><td class="n">144</td><td>T20 · T20 · D12</td></tr>
+<tr class="cl" data-s="143"><td class="n">143</td><td>T20 · T17 · D16</td></tr>
+<tr class="cl" data-s="142"><td class="n">142</td><td>T17 · T17 · D20</td></tr>
+<tr class="cl" data-s="141"><td class="n">141</td><td>T20 · T19 · D12</td></tr>
+<tr class="cl" data-s="140"><td class="n">140</td><td>T19 · T17 · D16</td></tr>
+<tr class="cl" data-s="139"><td class="n">139</td><td>T18 · T15 · D20</td></tr>
+<tr class="cl" data-s="138"><td class="n">138</td><td>T20 · T18 · D12</td></tr>
+<tr class="cl" data-s="137"><td class="n">137</td><td>T18 · T17 · D16</td></tr>
+<tr class="cl" data-s="136"><td class="n">136</td><td>T20 · T20 · D8</td></tr>
+<tr class="cl" data-s="135"><td class="n">135</td><td>T20 · T17 · D12</td></tr>
+<tr class="cl" data-s="134"><td class="n">134</td><td>T17 · T17 · D16</td></tr>
+<tr class="cl" data-s="133"><td class="n">133</td><td>T20 · T19 · D8</td></tr>
+<tr class="cl" data-s="132"><td class="n">132</td><td>T19 · T17 · D12</td></tr>
+<tr class="cl" data-s="131"><td class="n">131</td><td>T18 · T15 · D16</td></tr>
+<tr class="cl" data-s="130"><td class="n">130</td><td>T20 · T18 · D8</td></tr>
+<tr class="cl" data-s="129"><td class="n">129</td><td>T18 · T17 · D12</td></tr>
+<tr class="cl" data-s="128"><td class="n">128</td><td>T17 · T15 · D16</td></tr>
+<tr class="cl" data-s="127"><td class="n">127</td><td>T20 · T17 · D8</td></tr>
+<tr class="cl" data-s="126"><td class="n">126</td><td>T17 · T17 · D12</td></tr>
+<tr class="cl" data-s="125"><td class="n">125</td><td>T19 · 18 · Bull</td></tr>
+<tr class="cl" data-s="124"><td class="n">124</td><td>T19 · T17 · D8</td></tr>
+<tr class="cl" data-s="123"><td class="n">123</td><td>T18 · 19 · Bull</td></tr>
+<tr class="cl" data-s="122"><td class="n">122</td><td>T18 · 18 · Bull</td></tr>
+<tr class="cl" data-s="121"><td class="n">121</td><td>T18 · T17 · D8</td></tr>
+<tr class="cl" data-s="120"><td class="n">120</td><td>T20 · 20 · D20</td></tr>
+<tr class="cl" data-s="119"><td class="n">119</td><td>T20 · 19 · D20</td></tr>
+<tr class="cl" data-s="118"><td class="n">118</td><td>T20 · 18 · D20</td></tr>
+<tr class="cl" data-s="117"><td class="n">117</td><td>T19 · 20 · D20</td></tr>
+<tr class="cl" data-s="116"><td class="n">116</td><td>T19 · 19 · D20</td></tr>
+<tr class="cl" data-s="115"><td class="n">115</td><td>T19 · 18 · D20</td></tr>
+<tr class="cl" data-s="114"><td class="n">114</td><td>T18 · 20 · D20</td></tr>
+<tr class="cl" data-s="113"><td class="n">113</td><td>T18 · 19 · D20</td></tr>
+<tr class="cl" data-s="112"><td class="n">112</td><td>T18 · 18 · D20</td></tr>
+<tr class="cl" data-s="111"><td class="n">111</td><td>T17 · 20 · D20</td></tr>
+<tr class="cl" data-s="110"><td class="n">110</td><td>T20 · Bull</td></tr>
+<tr class="cl" data-s="109"><td class="n">109</td><td>T17 · 18 · D20</td></tr>
+<tr class="cl" data-s="108"><td class="n">108</td><td>T19 · 19 · D16</td></tr>
+<tr class="cl" data-s="107"><td class="n">107</td><td>T19 · Bull</td></tr>
+<tr class="cl" data-s="106"><td class="n">106</td><td>T18 · 20 · D16</td></tr>
+<tr class="cl" data-s="105"><td class="n">105</td><td>T18 · 19 · D16</td></tr>
+<tr class="cl" data-s="104"><td class="n">104</td><td>T18 · Bull</td></tr>
+<tr class="cl" data-s="103"><td class="n">103</td><td>T17 · 20 · D16</td></tr>
+<tr class="cl" data-s="102"><td class="n">102</td><td>T17 · 19 · D16</td></tr>
+<tr class="cl" data-s="101"><td class="n">101</td><td>T17 · Bull</td></tr>
+<tr class="cl" data-s="100"><td class="n">100</td><td>T20 · D20</td></tr>
+<tr class="cl" data-s="99"><td class="n">99</td><td>T19 · 10 · D16</td></tr>
+<tr class="cl" data-s="98"><td class="n">98</td><td>T16 · Bull</td></tr>
+<tr class="cl" data-s="97"><td class="n">97</td><td>T19 · D20</td></tr>
+<tr class="cl" data-s="96"><td class="n">96</td><td>T20 · D18</td></tr>
+<tr class="cl" data-s="95"><td class="n">95</td><td>T15 · Bull</td></tr>
+<tr class="cl" data-s="94"><td class="n">94</td><td>T18 · D20</td></tr>
+<tr class="cl" data-s="93"><td class="n">93</td><td>T19 · D18</td></tr>
+<tr class="cl" data-s="92"><td class="n">92</td><td>T20 · D16</td></tr>
+<tr class="cl" data-s="91"><td class="n">91</td><td>T17 · D20</td></tr>
+<tr class="cl" data-s="90"><td class="n">90</td><td>Bull · D20</td></tr>
+<tr class="cl" data-s="89"><td class="n">89</td><td>T19 · D16</td></tr>
+<tr class="cl" data-s="88"><td class="n">88</td><td>T16 · D20</td></tr>
+<tr class="cl" data-s="87"><td class="n">87</td><td>T17 · D18</td></tr>
+<tr class="cl" data-s="86"><td class="n">86</td><td>T18 · D16</td></tr>
+<tr class="cl" data-s="85"><td class="n">85</td><td>T15 · D20</td></tr>
+<tr class="cl" data-s="84"><td class="n">84</td><td>T20 · D12</td></tr>
+<tr class="cl" data-s="83"><td class="n">83</td><td>T17 · D16</td></tr>
+<tr class="cl" data-s="82"><td class="n">82</td><td>Bull · D16</td></tr>
+<tr class="cl" data-s="81"><td class="n">81</td><td>T19 · D12</td></tr>
+<tr class="cl" data-s="80"><td class="n">80</td><td>T16 · D16</td></tr>
+<tr class="cl" data-s="79"><td class="n">79</td><td>T17 · D14</td></tr>
+<tr class="cl" data-s="78"><td class="n">78</td><td>T18 · D12</td></tr>
+<tr class="cl" data-s="77"><td class="n">77</td><td>T15 · D16</td></tr>
+<tr class="cl" data-s="76"><td class="n">76</td><td>T20 · D8</td></tr>
+<tr class="cl" data-s="75"><td class="n">75</td><td>T17 · D12</td></tr>
+<tr class="cl" data-s="74"><td class="n">74</td><td>T18 · D10</td></tr>
+<tr class="cl" data-s="73"><td class="n">73</td><td>T19 · D8</td></tr>
+<tr class="cl" data-s="72"><td class="n">72</td><td>T16 · D12</td></tr>
+<tr class="cl" data-s="71"><td class="n">71</td><td>T17 · D10</td></tr>
+<tr class="cl" data-s="70"><td class="n">70</td><td>T18 · D8</td></tr>
+<tr class="cl" data-s="69"><td class="n">69</td><td>19 · Bull</td></tr>
+<tr class="cl" data-s="68"><td class="n">68</td><td>18 · Bull</td></tr>
+<tr class="cl" data-s="67"><td class="n">67</td><td>T17 · D8</td></tr>
+<tr class="cl" data-s="66"><td class="n">66</td><td>Bull · D8</td></tr>
+<tr class="cl" data-s="65"><td class="n">65</td><td>T19 · D4</td></tr>
+<tr class="cl" data-s="64"><td class="n">64</td><td>T16 · D8</td></tr>
+<tr class="cl" data-s="63"><td class="n">63</td><td>13 · Bull</td></tr>
+<tr class="cl" data-s="62"><td class="n">62</td><td>T18 · D4</td></tr>
+<tr class="cl" data-s="61"><td class="n">61</td><td>T15 · D8</td></tr>
+<tr class="cl" data-s="60"><td class="n">60</td><td>20 · D20</td></tr>
+<tr class="cl" data-s="59"><td class="n">59</td><td>19 · D20</td></tr>
+<tr class="cl" data-s="58"><td class="n">58</td><td>18 · D20</td></tr>
+<tr class="cl" data-s="57"><td class="n">57</td><td>17 · D20</td></tr>
+<tr class="cl" data-s="56"><td class="n">56</td><td>16 · D20</td></tr>
+<tr class="cl" data-s="55"><td class="n">55</td><td>15 · D20</td></tr>
+<tr class="cl" data-s="54"><td class="n">54</td><td>14 · D20</td></tr>
+<tr class="cl" data-s="53"><td class="n">53</td><td>13 · D20</td></tr>
+<tr class="cl" data-s="52"><td class="n">52</td><td>20 · D16</td></tr>
+<tr class="cl" data-s="51"><td class="n">51</td><td>19 · D16</td></tr>
+<tr class="cl" data-s="50"><td class="n">50</td><td>Bull</td></tr>
+<tr class="cl" data-s="49"><td class="n">49</td><td>17 · D16</td></tr>
+<tr class="cl" data-s="48"><td class="n">48</td><td>16 · D16</td></tr>
+<tr class="cl" data-s="47"><td class="n">47</td><td>15 · D16</td></tr>
+<tr class="cl" data-s="46"><td class="n">46</td><td>14 · D16</td></tr>
+<tr class="cl" data-s="45"><td class="n">45</td><td>13 · D16</td></tr>
+<tr class="cl" data-s="44"><td class="n">44</td><td>20 · D12</td></tr>
+<tr class="cl" data-s="43"><td class="n">43</td><td>19 · D12</td></tr>
+<tr class="cl" data-s="42"><td class="n">42</td><td>18 · D12</td></tr>
+<tr class="cl" data-s="41"><td class="n">41</td><td>1 · D20</td></tr>
+<tr class="cl" data-s="40"><td class="n">40</td><td>D20</td></tr>
+<tr class="cl" data-s="39"><td class="n">39</td><td>19 · D10</td></tr>
+<tr class="cl" data-s="38"><td class="n">38</td><td>D19</td></tr>
+<tr class="cl" data-s="37"><td class="n">37</td><td>13 · D12</td></tr>
+<tr class="cl" data-s="36"><td class="n">36</td><td>D18</td></tr>
+<tr class="cl" data-s="35"><td class="n">35</td><td>19 · D8</td></tr>
+<tr class="cl" data-s="34"><td class="n">34</td><td>D17</td></tr>
+<tr class="cl" data-s="33"><td class="n">33</td><td>17 · D8</td></tr>
+<tr class="cl" data-s="32"><td class="n">32</td><td>D16</td></tr>
+<tr class="cl" data-s="31"><td class="n">31</td><td>15 · D8</td></tr>
+<tr class="cl" data-s="30"><td class="n">30</td><td>D15</td></tr>
+<tr class="cl" data-s="29"><td class="n">29</td><td>13 · D8</td></tr>
+<tr class="cl" data-s="28"><td class="n">28</td><td>D14</td></tr>
+<tr class="cl" data-s="27"><td class="n">27</td><td>11 · D8</td></tr>
+<tr class="cl" data-s="26"><td class="n">26</td><td>D13</td></tr>
+<tr class="cl" data-s="25"><td class="n">25</td><td>9 · D8</td></tr>
+<tr class="cl" data-s="24"><td class="n">24</td><td>D12</td></tr>
+<tr class="cl" data-s="23"><td class="n">23</td><td>7 · D8</td></tr>
+<tr class="cl" data-s="22"><td class="n">22</td><td>D11</td></tr>
+<tr class="cl" data-s="21"><td class="n">21</td><td>5 · D8</td></tr>
+<tr class="cl" data-s="20"><td class="n">20</td><td>D10</td></tr>
+<tr class="cl" data-s="19"><td class="n">19</td><td>3 · D8</td></tr>
+<tr class="cl" data-s="18"><td class="n">18</td><td>D9</td></tr>
+<tr class="cl" data-s="17"><td class="n">17</td><td>1 · D8</td></tr>
+<tr class="cl" data-s="16"><td class="n">16</td><td>D8</td></tr>
+<tr class="cl" data-s="15"><td class="n">15</td><td>7 · D4</td></tr>
+<tr class="cl" data-s="14"><td class="n">14</td><td>D7</td></tr>
+<tr class="cl" data-s="13"><td class="n">13</td><td>5 · D4</td></tr>
+<tr class="cl" data-s="12"><td class="n">12</td><td>D6</td></tr>
+<tr class="cl" data-s="11"><td class="n">11</td><td>3 · D4</td></tr>
+<tr class="cl" data-s="10"><td class="n">10</td><td>D5</td></tr>
+<tr class="cl" data-s="9"><td class="n">9</td><td>1 · D4</td></tr>
+<tr class="cl" data-s="8"><td class="n">8</td><td>D4</td></tr>
+<tr class="cl" data-s="7"><td class="n">7</td><td>3 · D2</td></tr>
+<tr class="cl" data-s="6"><td class="n">6</td><td>D3</td></tr>
+<tr class="cl" data-s="5"><td class="n">5</td><td>1 · D2</td></tr>
+<tr class="cl" data-s="4"><td class="n">4</td><td>D2</td></tr>
+<tr class="cl" data-s="3"><td class="n">3</td><td>1 · D1</td></tr>
+<tr class="cl" data-s="2"><td class="n">2</td><td>D1</td></tr>
+
+</tbody></table></div>
+<p class="small">Scores with no row, 159, 162, 163, 165, 166, 168 and 169, cannot be checked out with three darts when you finish on a double. These are routes that suit most players, not the only ones. The best route for you is the one built on the doubles you hit most often.</p>
+
+<h2>Common questions</h2>
+<details><summary>What is the highest checkout in darts?</summary><div class="body"><p>170, finished with treble 20, treble 20 and the bullseye. It is the biggest score you can finish from in three darts.</p></div></details>
+<details><summary>Which scores can't be checked out with three darts?</summary><div class="body"><p>With a double finish, 169, 168, 166, 165, 163, 162 and 159 can't be checked out in three darts. These are often called the "bogey" numbers. From any of them, aim to leave yourself a score you can finish, such as 40, 32 or 36.</p></div></details>
+<details><summary>What does double out mean?</summary><div class="body"><p>Your last dart must land in a double, or the bullseye, and take your score to exactly zero. If you go below zero, or leave 1, the visit is a bust and your score goes back to where it was at the start of the visit.</p></div></details>
+<details><summary>What are the best doubles to aim for?</summary><div class="body"><p>Many players favour double 20, double 16 and double 8 because the next-best leave is always another double if the first dart is missed or the score is only halved. Use the calculator's alternatives to build routes around the doubles you hit most.</p></div></details>
+</main>
+<script>
+// Checkout engine (shared by the page and the build script)
+var FC_ENGINE=(function(){
+  function T(kind,n){var v=kind==='S'?n:kind==='D'?n*2:n*3;var lab=kind==='S'?String(n):kind+n;return{k:kind,n:n,v:v,l:lab};}
+  var all=[],i;
+  for(i=1;i<=20;i++){all.push(T('S',i));all.push(T('D',i));all.push(T('T',i));}
+  all.push({k:'S',n:25,v:25,l:'25'});
+  all.push({k:'B',n:25,v:50,l:'Bull'});
+  var DRANK={20:0,16:1,8:2,25:2,12:3,10:4,18:5,4:6,6:7,14:8,2:9,1:11,3:12,5:13,7:14,9:15,11:16,13:17,15:18,17:19,19:20};
+  function isFinish(d,mode){
+    if(mode==='straight')return true;
+    if(mode==='master')return d.k==='D'||d.k==='T'||d.k==='B';
+    return d.k==='D'||d.k==='B';
+  }
+  function setupPen(d){
+    if(d.k==='T')return d.n>=17?0:d.n>=15?1:4;
+    if(d.k==='B')return 2;
+    if(d.k==='D')return 3;
+    if(d.n===25)return 3;
+    if(d.n>=18)return 1; if(d.n>=10)return 2; return 3;
+  }
+  function finPen(d){ if(d.k==='D')return DRANK[d.n]; if(d.k==='B')return DRANK[25]; return 25; }
+  function routes(score,maxDarts,mode){
+    var out=[];
+    function rec(rem,left,pre){
+      // try to finish on this dart
+      all.forEach(function(d){
+        if(d.v===rem&&isFinish(d,mode))out.push(pre.concat([d]));
+      });
+      if(left>1){
+        all.forEach(function(d){
+          if(d.v<rem){
+            var last=pre[pre.length-1];
+            if(last&&d.v>last.v)return;                      // setup darts listed high to low, so each route appears once
+            if(last&&d.v===last.v&&order(d)>order(last))return;
+            // the remainder must still be finishable, so stop if nothing could finish it
+            rec(rem-d.v,left-1,pre.concat([d]));
+          }
+        });
+      }
+    }
+    function order(d){return d.k==='T'?0:d.k==='B'?1:d.k==='D'?2:3;}
+    rec(score,maxDarts,[]);
+    out.forEach(function(r){
+      var pen=0;for(var j=0;j<r.length-1;j++)pen+=setupPen(r[j]);
+      r.pen=pen*2+finPen(r[r.length-1]);
+    });
+    out.sort(function(a,b){return a.length-b.length||a.pen-b.pen||b[0].v-a[0].v;});
+    return out;
+  }
+  // when no finish exists with the darts left: one dart to throw that leaves a finish
+  function setups(score,darts,mode){
+    var res=[];
+    if(darts<2)return res;
+    all.forEach(function(d){
+      var r=score-d.v; if(r<2)return;
+      var rr=routes(r,darts-1,mode);
+      if(rr.length){res.push({dart:d,left:r,route:rr[0],pen:rr[0].length*30+rr[0].pen+setupPen(d)*3});}
+    });
+    res.sort(function(a,b){return a.pen-b.pen;});
+    // keep one option per leave
+    var seen={},o=[];res.forEach(function(x){if(!seen[x.left]&&o.length<4){seen[x.left]=1;o.push(x);}});
+    return o;
+  }
+  function word(d){ return d.k==='T'?'Treble '+d.n:d.k==='D'?'Double '+d.n:d.k==='B'?'Bullseye':d.n===25?'Outer bull (25)':'Single '+d.n; }
+  return{routes:routes,setups:setups,word:word,label:function(d){return d.l;}};
+})();
+
+(function(){
+  var inp=document.getElementById('ck-in'),out=document.getElementById('ck-out');
+  var darts=3,mode='double',shown={};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function pills(r){return '<div class="pills">'+r.map(function(d,i){return (i?'<span class="arrow">›</span>':'')+'<span class="pill'+((i===r.length-1&&(d.k==='D'||d.k==='B'))?' dbl':'')+'">'+esc(FC_ENGINE.label(d))+'</span>';}).join('')+'</div>';}
+  function words(r){return r.map(FC_ENGINE.word).join(', then ');}
+  function render(){
+    var raw=inp.value.replace(/\D/g,'');
+    if(raw===''){out.innerHTML='';try{history.replaceState(null,'',location.pathname);}catch(e){}return;}
+    var s=parseInt(raw,10);
+    try{history.replaceState(null,'','#'+s);}catch(e){}
+    if(s>170){out.innerHTML='<div class="msg">The highest checkout is 170. Keep scoring until you are on 170 or less.</div>';return;}
+    if(s<1){out.innerHTML='';return;}
+    var rs=FC_ENGINE.routes(s,darts,mode);
+    var dword=mode==='double'?'double':mode==='master'?'double or treble':'any dart';
+    if(!rs.length){
+      var h='<div class="msg"><b>'+s+' cannot be finished with '+darts+' dart'+(darts>1?'s':'')+'</b>'+(mode==='double'&&s===1?' on a double: 1 is a dead number.':'.')+'</div>';
+      var su=FC_ENGINE.setups(s,darts,mode);
+      if(su.length){
+        h+='<div class="grp setup"><h3>Leave yourself a finish</h3><div class="alts">'+su.map(function(x){return '<div class="alt"><div class="pills"><span class="pill">'+esc(FC_ENGINE.label(x.dart))+'</span></div><div class="words">leaves '+x.left+', then '+esc(x.route.map(FC_ENGINE.label).join(' › '))+'</div></div>';}).join('')+'</div></div>';
+      }else if(darts>=2){h+='<p class="small">Score as much as you can and aim to leave a number you can finish, such as 40, 36 or 32.</p>';}
+      out.innerHTML=h;return;
+    }
+    var b=rs[0];
+    var html='<div class="best"><div class="tag">Suggested</div><div class="route">'+pills(b)+'</div><div class="words">'+esc(words(b))+'</div></div>';
+    var groups={};rs.slice(1).forEach(function(r){(groups[r.length]=groups[r.length]||[]).push(r);});
+    Object.keys(groups).sort().forEach(function(k){
+      var g=groups[k],lim=shown[k]?g.length:Math.min(g.length,12);
+      html+='<div class="grp"><h3>'+k+'-dart finish'+(g.length>1?'es':'')+' <span style="color:var(--dim)">('+g.length+(k==rs[0].length?' more':'')+')</span></h3><div class="alts">'
+        +g.slice(0,lim).map(function(r){return '<div class="alt">'+pills(r)+'</div>';}).join('')+'</div>'
+        +(g.length>lim?'<button type="button" class="more" data-k="'+k+'">Show all '+g.length+'</button>':'')+'</div>';
+    });
+    html+='<p class="small">'+rs.length+' way'+(rs.length>1?'s':'')+' to finish '+s+' with '+darts+' dart'+(darts>1?'s':'')+' ('+dword+' out).</p>';
+    out.innerHTML=html;
+  }
+  out.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.more');if(b){shown[b.getAttribute('data-k')]=1;render();}});
+  inp.addEventListener('input',function(){shown={};render();});
+  function seg(id,cb){var el=document.getElementById(id);el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(el.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});cb(b.getAttribute('data-v'));shown={};render();});}
+  seg('ck-darts',function(v){darts=parseInt(v,10);});
+  seg('ck-mode',function(v){mode=v;});
+  document.querySelector('.chart tbody').addEventListener('click',function(e){var tr=e.target.closest('tr.cl');if(!tr)return;inp.value=tr.getAttribute('data-s');shown={};render();window.scrollTo({top:0,behavior:'smooth'});});
+  var h=parseInt((location.hash||'').slice(1),10);if(h>=1&&h<=170){inp.value=String(h);render();}
+})();
+</script>
+</body>
+</html>
