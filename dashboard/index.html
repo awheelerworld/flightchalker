@@ -145,6 +145,9 @@ input:checked+.slider::before{transform:translateX(18px);background:white}
 .fc-install[hidden],.fc-install .fi-help[hidden]{display:none}
 .fc-install .fi-help{flex-basis:100%;font-size:.88rem;color:var(--text);line-height:1.55;background:var(--s3);border-radius:8px;padding:.7rem .9rem}
 .fc-install .fi-help ol{margin:.3rem 0 0 1.2rem}
+.fc-foot{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border);display:flex;gap:.4rem 1.4rem;flex-wrap:wrap;justify-content:center;font-size:.85rem}
+.fc-foot a{color:var(--dim);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.fc-foot a:hover{color:var(--amber)}
 </style>
 <link rel="stylesheet" href="/fc-theme.css">
 <style id="fc-dash">
@@ -202,7 +205,7 @@ main{max-width:1100px !important;padding:48px 32px 72px !important}
 
 <header>
   <a href="/dashboard" class="logo"><svg width="26" height="26" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#f1efe4" stroke-width="1.5"/><circle cx="17" cy="17" r="9" fill="none" stroke="#f1efe4" stroke-width="1.5"/><circle cx="17" cy="17" r="3" fill="#f2cf4a"/></svg><span>Flight Chalker</span></a>
-  <nav class="fc-hnav" aria-label="Main"><a href="/scorer">Scorer</a><a href="/training">Training</a><a href="/?leagues=1">Leagues</a><a href="/organiser-guide">Help</a></nav>
+  <nav class="fc-hnav" aria-label="Main"><a href="/scorer">Scorer</a><a href="/training">Training</a><a href="/?leagues=1">Leagues</a><a href="/about">About</a><a href="/organiser-guide">Help</a></nav>
   <div class="hright">
     <span class="username-badge" id="username-display"></span>
     <button class="btn-signout" onclick="signOut()">Sign Out</button>
@@ -421,6 +424,9 @@ main{max-width:1100px !important;padding:48px 32px 72px !important}
   </div>
 
 
+  <nav class="fc-foot" aria-label="About and legal">
+    <a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+  </nav>
 </main>
 
 <div id="loading-screen" class="loading" style="padding:4rem">
