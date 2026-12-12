@@ -1,4 +1,4 @@
-<!-- VERSION: v33-flight-welcome -->
+<!-- VERSION: v35-install -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -140,6 +140,11 @@ input:checked+.slider::before{transform:translateX(18px);background:white}
   .game-grid{grid-template-columns:1fr}
   .welcome{flex-direction:column}
 }
+
+/* Add to home screen row (last row of Profile Settings) */
+.fc-install[hidden],.fc-install .fi-help[hidden]{display:none}
+.fc-install .fi-help{flex-basis:100%;font-size:.88rem;color:var(--text);line-height:1.55;background:var(--s3);border-radius:8px;padding:.7rem .9rem}
+.fc-install .fi-help ol{margin:.3rem 0 0 1.2rem}
 </style>
 <link rel="stylesheet" href="/fc-theme.css">
 <style id="fc-dash">
@@ -185,6 +190,13 @@ main{max-width:1100px !important;padding:48px 32px 72px !important}
   <meta name="twitter:title" content="Dashboard — Flight Chalker">
   <meta name="twitter:description" content="Your Flight Chalker player dashboard.">
   <meta name="twitter:image" content="https://flightchalker.co.uk/og-image.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d1711">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Flight Chalker">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/fc-pwa.js" defer></script>
 </head>
 <body>
 
@@ -228,6 +240,12 @@ main{max-width:1100px !important;padding:48px 32px 72px !important}
       <h3>League Team View</h3>
       <p>Fixtures, league table and match recording for your team.</p>
       <div class="go">View league →</div>
+    </a>
+    <a href="/?leagues=1" class="game-card">
+      <div class="icon">🔎</div>
+      <h3>Find a League</h3>
+      <p>Browse public leagues, tables and fixtures near you.</p>
+      <div class="go">Browse leagues →</div>
     </a>
     <a href="/party" class="game-card">
       <div class="icon">🎉</div>
@@ -389,7 +407,13 @@ main{max-width:1100px !important;padding:48px 32px 72px !important}
       <span class="label">Member Since</span>
       <span id="profile-since" style="font-size:.85rem;color:var(--dim)"></span>
     </div>
+    <div class="profile-row fc-install" id="fc-install" hidden>
+      <span class="label">Home screen icon</span>
+      <button type="button" id="fi-btn" class="btn-profile-link">Add to home screen</button>
+      <div class="fi-help" id="fi-help" hidden></div>
+    </div>
   </div>
+
 
 </main>
 
@@ -1072,6 +1096,33 @@ window.addEventListener('load', async function(){
   }
 });
 </script>
-<div style="position:fixed;bottom:6px;right:8px;font-size:.65rem;color:#4a5a4a;opacity:.6;z-index:999;pointer-events:none">v33-flight-welcome</div>
+<script>
+// "Add to home screen" card (bottom of the dashboard). Hidden once the app is installed.
+(function(){
+  var box=document.getElementById('fc-install'),btn=document.getElementById('fi-btn'),help=document.getElementById('fi-help');
+  if(!box||!btn)return;
+  function P(){return window.fcPwa||null;}
+  function paint(){
+    var p=P(); var done=false;
+    try{done=(p&&p.installed())||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;}catch(e){}
+    box.hidden=!!done;   // already running as the installed app: nothing to show
+  }
+  function steps(){
+    var p=P(),ios=false; try{ios=p?p.ios():/iphone|ipad|ipod/i.test(navigator.userAgent);}catch(e){}
+    help.innerHTML=ios
+      ?'<b>On iPhone or iPad</b> (use Safari):<ol><li>Tap the <b>Share</b> button (square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>'
+      :'<b>On Android</b> (use Chrome):<ol><li>Tap the three dots at the top right.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>, then <b>Install</b>).</li></ol>';
+    help.hidden=false;
+  }
+  btn.addEventListener('click',function(){
+    var p=P();
+    if(p&&p.canPrompt()){p.install().then(function(o){if(o==='manual')steps();});}
+    else steps();
+  });
+  window.addEventListener('fcpwa',paint);
+  paint();
+})();
+</script>
+<div style="position:fixed;bottom:6px;right:8px;font-size:.65rem;color:#4a5a4a;opacity:.6;z-index:999;pointer-events:none">v35-install</div>
 </body>
 </html>
