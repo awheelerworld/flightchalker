@@ -621,7 +621,7 @@ html{scroll-behavior:smooth}
         <h1>Score the night. Run the league.</h1>
         <p class="lead">A free darts scorer with checkout hints for every player, and fixtures, results and tables for the people who run the league.</p>
         <div class="fc-cta">
-          <a class="fc-btn primary" href="/scorer">Play free</a>
+          <a class="fc-btn primary" href="/darts-scorer" data-app="/scorer">Play free</a>
           <a class="fc-btn" href="#organisers">Run a league</a>
         </div>
         <p style="margin:22px 0 0"><a class="fc-link" href="#" onclick="goTo('public');loadPublicLeagues();return false">View a league table</a></p>
@@ -657,7 +657,7 @@ html{scroll-behavior:smooth}
           <div><b>Training zone</b><span>Drills for doubles, finishing and consistency.</span></div>
           <div><b>Your stats</b><span>Personal history and leaderboards once you sign in.</span></div>
         </div>
-        <div class="fc-cta"><a class="fc-btn primary" href="/scorer">Open the scorer</a><a class="fc-btn" href="/training">Training zone</a></div>
+        <div class="fc-cta"><a class="fc-btn primary" href="/darts-scorer" data-app="/scorer">Open the scorer</a><a class="fc-btn" href="/darts-training" data-app="/training">Training zone</a></div>
       </div>
       <div>
         <h2>Running a league?</h2>
@@ -5483,6 +5483,6 @@ if(!navigator.onLine){
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 </script>
 <div style="position:fixed;bottom:6px;right:8px;font-size:.65rem;color:#4a5a4a;opacity:.6;z-index:999;pointer-events:none">v-logout-fix</div>
-<div style="position:fixed;bottom:6px;right:8px;font-family:monospace;font-size:.65rem;color:#34503e;background:#0d1711;padding:2px 6px;border-radius:4px;z-index:9999;pointer-events:none">v71-smart-links</div>
+<div style="position:fixed;bottom:6px;right:8px;font-family:monospace;font-size:.65rem;color:#34503e;background:#0d1711;padding:2px 6px;border-radius:4px;z-index:9999;pointer-events:none">v72-signed-out-landing</div>
 </body>
 </html>
