@@ -870,7 +870,7 @@ async function fcInit(){
   try{
     const { data:{ session } } = await sb.auth.getSession();
     if(!session){
-      window.location.href='/login?redirect=/training';
+      window.location.href='/darts-training';
       return false;
     }
     var su=session.user;
@@ -919,7 +919,7 @@ async function fcInit(){
     return true;
   }catch(e){
     console.error('Training page auth check failed:',e);
-    window.location.href='/login?redirect=/training';
+    window.location.href='/darts-training';
     return false;
   }
 }
