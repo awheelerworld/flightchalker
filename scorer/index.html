@@ -1060,7 +1060,7 @@ async function fcInit(){
   try{
     const { data:{ session } } = await sb.auth.getSession();
     if(!session){
-      window.location.href='/login?redirect=/scorer';
+      window.location.href='/darts-scorer';
       return false;
     }
     var su=session.user;
@@ -1098,7 +1098,7 @@ async function fcInit(){
     return true;
   }catch(e){
     console.error('Scorer page auth check failed:',e);
-    window.location.href='/login?redirect=/scorer';
+    window.location.href='/darts-scorer';
     return false;
   }
 }
