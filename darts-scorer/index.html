@@ -80,6 +80,7 @@ details[open] summary{border-bottom:1px solid var(--border)}
 .btn.pri{background:var(--green);border-color:var(--green);color:#fff;padding:.7rem 1.3rem;font-size:1rem;min-height:44px}
 .btn.pri:hover{background:var(--gl);color:#fff}
 .btn.sec{padding:.7rem 1.1rem;font-size:1rem;min-height:44px}
+[hidden]{display:none!important}
 .note{color:var(--dim);font-size:.9rem}
 .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem;margin:.4rem 0 1rem}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem;min-width:0}
@@ -109,8 +110,8 @@ a.in{color:var(--amber)}
 <main>
 <h1>Free Darts Scorer</h1>
 <p class="lead">Score 501, 301, Cricket, Killer and more on your phone or tablet, with checkout suggestions, voice scoring and tap-the-board entry.</p>
-<div class="hero-cta"><a class="btn pri" href="/scorer">Play darts now →</a><a class="btn sec" href="/checkout">Checkout calculator</a></div>
-<p class="note">You need a free account to use the scorer, so your games and stats are saved. <a class="in" href="/login?redirect=/scorer">Sign in</a> or <a class="in" href="/join">create an account</a>.</p>
+<div class="hero-cta"><a class="btn pri" id="play" href="/login?redirect=/scorer">Sign in to play →</a><a class="btn sec" id="join" href="/join">Create a free account</a><a class="btn sec" href="/checkout">Checkout calculator</a></div>
+<p class="note" id="acctnote">You need a free account to use the scorer, so your games and stats are saved. It only takes a minute to join.</p>
 
 <h2>Keep score for any darts game</h2>
 <p>Flight Chalker's darts scorer does the maths for you, so you can keep your eyes on the board. It works on a phone, tablet or computer, for one to four players, at home, in the pub or at league night.</p>
@@ -151,5 +152,20 @@ a.in{color:var(--amber)}
   </div>
 </div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Signed-in players get a direct button to the app instead of "Sign in". */
+(async function(){
+  try{
+    var c=window.supabase.createClient('https://xkovqamknwyjzlgijcel.supabase.co','sb_publishable_1zeVlEGjUdGNwA-i8pktHg_nSjRXYEQ');
+    var g=await c.auth.getSession();
+    if(g&&g.data&&g.data.session){
+      var a=document.getElementById('play');a.href='/scorer';a.textContent='Open the scorer →';
+      var j=document.getElementById('join');if(j)j.hidden=true;
+      var n=document.getElementById('acctnote');if(n)n.hidden=true;
+    }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
