@@ -489,10 +489,12 @@ html{scroll-behavior:smooth}
 .cc2 .cv{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;color:var(--amber);min-width:1.2rem;text-align:center}
 .e8t .split{font-size:.62rem;color:var(--dim);margin-top:2px}
 #screen-public{justify-content:flex-start;padding-top:0}
-#screen-public .fc-wrap{max-width:none;margin:0;padding:0 2rem}
-#screen-public .fc-nav{padding-bottom:12px}
-#screen-public .fc-nav-links a[aria-current="page"]{color:var(--text)}
-#screen-public .auth-card{margin-top:1rem}
+.pubhdr{align-self:stretch;margin:0 -1.5rem 1.5rem;background:var(--surface,#142119);border-bottom:2px solid var(--green,#4a7c59);padding:.8rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.pubhdr .plogo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.2rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text);text-decoration:none}
+.pubhdr .plogo span{color:var(--amber,#f2cf4a)}
+.pubhdr .pnav{display:flex;gap:.5rem;flex-wrap:wrap}
+.pubhdr .pbtn{display:inline-block;background:var(--s2,#252e25);border:1px solid var(--green,#4a7c59);border-radius:6px;padding:.45rem .9rem;font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);text-decoration:none}
+.pubhdr .pbtn:hover{border-color:var(--amber,#f2cf4a);color:var(--amber,#f2cf4a)}
 </style>
 <!-- Google Analytics -->
 <script src="/fc-consent.js"></script>
@@ -808,16 +810,10 @@ html{scroll-behavior:smooth}
 
 <!-- ═══ PUBLIC ═══ -->
 <div id="screen-public" class="screen auth-wrap">
-  <div class="fc-wrap" style="width:100%">
-    <nav class="fc-nav" aria-label="Main">
-      <a class="fc-brand" href="/"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#f1efe4" stroke-width="1.5"/><circle cx="17" cy="17" r="9" fill="none" stroke="#f1efe4" stroke-width="1.5"/><circle cx="17" cy="17" r="3" fill="#f2cf4a"/></svg><span>Flight Chalker</span></a>
-      <div class="fc-nav-links">
-        <a href="/darts-scorer" data-app="/scorer">Scorer</a><a href="/darts-training" data-app="/training">Training</a><a href="/checkout">Checkouts</a>
-        <a href="#" onclick="loadPublicLeagues();return false" aria-current="page">Leagues</a>
-        <a href="/about">About</a><a href="/organiser-guide">Organiser guide</a><a href="/login">Sign in</a>
-      </div>
-    </nav>
-  </div>
+  <header class="pubhdr">
+    <a href="/" class="plogo">Flight <span>Chalker</span></a>
+    <div class="pnav"><a class="pbtn" href="/dashboard">My Dashboard</a><a class="pbtn" href="/checkout">Checkouts</a></div>
+  </header>
   <div class="auth-card" style="max-width:600px">
     <div class="public-hero">
       <h1>League Tables</h1>
@@ -5498,6 +5494,6 @@ if(!navigator.onLine){
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 </script>
 <div style="position:fixed;bottom:6px;right:8px;font-size:.65rem;color:#4a5a4a;opacity:.6;z-index:999;pointer-events:none">v-logout-fix</div>
-<div style="position:fixed;bottom:6px;right:8px;font-family:monospace;font-size:.65rem;color:#34503e;background:#0d1711;padding:2px 6px;border-radius:4px;z-index:9999;pointer-events:none">v73-leagues-header</div>
+<div style="position:fixed;bottom:6px;right:8px;font-family:monospace;font-size:.65rem;color:#34503e;background:#0d1711;padding:2px 6px;border-radius:4px;z-index:9999;pointer-events:none">v74-leagues-header2</div>
 </body>
 </html>
