@@ -80,6 +80,7 @@ details[open] summary{border-bottom:1px solid var(--border)}
 .btn.pri{background:var(--green);border-color:var(--green);color:#fff;padding:.7rem 1.3rem;font-size:1rem;min-height:44px}
 .btn.pri:hover{background:var(--gl);color:#fff}
 .btn.sec{padding:.7rem 1.1rem;font-size:1rem;min-height:44px}
+[hidden]{display:none!important}
 .note{color:var(--dim);font-size:.9rem}
 .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem;margin:.4rem 0 1rem}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem;min-width:0}
@@ -109,8 +110,8 @@ a.in{color:var(--amber)}
 <main>
 <h1>Darts Training Zone</h1>
 <p class="lead">Practise your checkouts, doubles and trebles with drills like Around the Clock and Bob's 27, or play a match against the computer.</p>
-<div class="hero-cta"><a class="btn pri" href="/training">Start training →</a><a class="btn sec" href="/checkout">Checkout calculator</a></div>
-<p class="note">You need a free account to use the Training Zone, so your progress is saved. <a class="in" href="/login?redirect=/training">Sign in</a> or <a class="in" href="/join">create an account</a>.</p>
+<div class="hero-cta"><a class="btn pri" id="play" href="/login?redirect=/training">Sign in to train →</a><a class="btn sec" id="join" href="/join">Create a free account</a><a class="btn sec" href="/checkout">Checkout calculator</a></div>
+<p class="note" id="acctnote">You need a free account to use the Training Zone, so your progress is saved. It only takes a minute to join.</p>
 
 <h2>Darts practice drills</h2>
 <p>The Flight Chalker Training Zone gives you focused darts practice, whether you want to sharpen your checkouts, tighten up on the doubles or simply play a match against the computer. It runs in your browser on a phone, tablet or computer.</p>
@@ -145,5 +146,20 @@ a.in{color:var(--amber)}
   </div>
 </div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Signed-in players get a direct button to the app instead of "Sign in". */
+(async function(){
+  try{
+    var c=window.supabase.createClient('https://xkovqamknwyjzlgijcel.supabase.co','sb_publishable_1zeVlEGjUdGNwA-i8pktHg_nSjRXYEQ');
+    var g=await c.auth.getSession();
+    if(g&&g.data&&g.data.session){
+      var a=document.getElementById('play');a.href='/training';a.textContent='Open the Training Zone →';
+      var j=document.getElementById('join');if(j)j.hidden=true;
+      var n=document.getElementById('acctnote');if(n)n.hidden=true;
+    }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
