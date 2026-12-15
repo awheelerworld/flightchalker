@@ -496,6 +496,9 @@ html{scroll-behavior:smooth}
 .pubhdr .pnav{display:flex;gap:.5rem;flex-wrap:wrap}
 .pubhdr .pbtn{display:inline-block;background:var(--s2,#252e25);border:1px solid var(--green,#4a7c59);border-radius:6px;padding:.45rem .9rem;font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);text-decoration:none}
 .pubhdr .pbtn:hover{border-color:var(--amber,#f2cf4a);color:var(--amber,#f2cf4a)}
+.fx-share{display:inline-flex;align-items:center;gap:.3rem;vertical-align:middle}
+.fx-share .shr-ic{flex:none}
+@media(max-width:480px){.fx-share .shr-t{display:none}.fx-share{padding-left:.7rem!important;padding-right:.7rem!important}}
 </style>
 <!-- Google Analytics -->
 <script src="/fc-consent.js"></script>
@@ -3194,6 +3197,33 @@ function fxBuildEvent(f,home,away,leagueName,time,myTeamId){
   if(url)lines.push('Directions: '+url);
   return {uid:f.id+'@flightchalker.co.uk',date:f.fixture_date,time:time,summary:summary,location:venue,description:lines.join('\n'),url:url};
 }
+// ── Share a single fixture (WhatsApp, text message, etc.) ──
+var fxShareMap={};
+function fxTime12(t){var p=String(t||'20:00').split(':'),H=+p[0],M=p[1]||'00';return (H%12||12)+(M==='00'?'':':'+M)+(H<12?'am':'pm');}
+function fxRegisterShare(f,home,away,leagueName,time){
+  var d=new Date(f.fixture_date+'T00:00:00');
+  var dl=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  var hn=(home&&home.team_name)||'Home',an=(away&&away.team_name)||'Away';
+  var venue=home?[home.venue_name,home.venue_address].filter(Boolean).join(', '):'';
+  var url=home?fxMapsUrl(home.venue_name,home.venue_address):'';
+  var L=['\uD83C\uDFAF '+hn+' v '+an,'\uD83D\uDCC5 '+dl+', '+fxTime12(time)];
+  if(venue)L.push('\uD83D\uDCCD '+venue);
+  if(url)L.push('Directions: '+url);
+  if(leagueName)L.push(leagueName);
+  fxShareMap[f.id]={title:hn+' v '+an,text:L.join('\n')};
+}
+async function fxShare(id){
+  var s=fxShareMap[id];
+  if(!s){toast('Nothing to share yet');return;}
+  var link='https://flightchalker.co.uk/';
+  try{
+    if(navigator.share){await navigator.share({title:s.title,text:s.text,url:link});return;}
+  }catch(e){if(e&&e.name==='AbortError')return;}
+  try{
+    await navigator.clipboard.writeText(s.text+'\n\n'+link);
+    toast('Fixture copied \u2014 paste it into a message');
+  }catch(e){toast('Could not share from this browser');}
+}
 function fxGoogleCalUrl(ev){
   var t=fxEventTimes(ev);
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
@@ -3466,14 +3496,19 @@ async function renderNextMatch(){
     var isHome=f.home_team_id===currentTeam.id,opp=oppOf(f);
     var label=overdue?'RESULT NOT RECORDED YET':'NEXT MATCH';
     var vh=fxVenueHtml(byId[f.home_team_id],false).replace('flex-basis:100%;','');
+    var nmTime=await fxMatchTime(currentLeague.id);
+    fxRegisterShare(f,byId[f.home_team_id],byId[f.away_team_id],currentLeague.name||'',nmTime);
     var oppEl=document.getElementById('mopp'),dateEl=document.getElementById('mdate');
     var loaded=oppEl&&dateEl&&oppEl.value===opp&&dateEl.value===f.fixture_date;
     box.className='nm-card';
     box.innerHTML='<div style="flex:1;min-width:200px"><div class="nm-lbl">'+label+'</div>'
       +'<div class="nm-t">'+(isHome?esc(currentTeam.team_name)+' <span style="color:var(--dim);font-weight:600">vs</span> '+esc(opp):esc(opp)+' <span style="color:var(--dim);font-weight:600">vs</span> '+esc(currentTeam.team_name))+'</div>'
       +'<div class="nm-m">'+esc(fmt)+' · '+(isHome?'Home':'Away')+' · <b style="color:'+(diff===0?'var(--amber)':'inherit')+'">'+when+'</b></div>'+vh+'</div>'
-      +'<button class="btnp" id="nm-rec" style="font-size:.95rem;padding:.6rem 1.2rem;white-space:nowrap">'+(loaded?'Continue scoring →':'Record result →')+'</button>';
+      +'<div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">'
+      +'<button class="btnp" id="nm-rec" style="font-size:.95rem;padding:.6rem 1.2rem;white-space:nowrap">'+(loaded?'Continue scoring →':'Record result →')+'</button>'
+      +(overdue?'':'<button class="hb fx-share" id="nm-share" aria-label="Share this fixture" style="font-size:.9rem;padding:.55rem 1rem;white-space:nowrap"><svg class="shr-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span class="shr-t"> Share</span></button>')+'</div>';
     box.style.display='flex';
+    var nmShare=document.getElementById('nm-share');if(nmShare)nmShare.onclick=function(){fxShare(f.id);};
     document.getElementById('nm-rec').onclick=function(){loadFixtureToMatch(f.fixture_date,opp,isHome?'home':'away');};
   }catch(e){box.style.display='none';fcLogError('renderNextMatch',e,false);}
 }
@@ -3527,7 +3562,9 @@ async function renderFixtures(){
       if(!isPlayed&&diff>=0){
         var ev=fxBuildEvent(f,teamById[f.home_team_id],teamById[f.away_team_id],currentLeague.name||'League',matchTime,currentTeam.id);
         fxCal.team.events.push(ev);
-        calLink='<a class="hb" href="'+fxGoogleCalUrl(ev)+'" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block" title="Add this fixture to Google Calendar">📅 Calendar</a> ';
+        fxRegisterShare(f,teamById[f.home_team_id],teamById[f.away_team_id],currentLeague.name||'',matchTime);
+        calLink='<a class="hb" href="'+fxGoogleCalUrl(ev)+'" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block" title="Add this fixture to Google Calendar">📅 Calendar</a> '
+          +'<button class="hb fx-share" aria-label="Share this fixture" onclick="fxShare(\''+f.id+'\')" title="Send this fixture to your team"><svg class="shr-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span class="shr-t"> Share</span></button> ';
       }
       var buttons='';
       if(existing){
@@ -5247,7 +5284,9 @@ async function loadPublicFixtures(){
       if(!f.played&&diff>=0){
         var ev=fxBuildEvent(f,teamById[f.home_team_id],teamById[f.away_team_id],publicLeague.name||'League',matchTime,null);
         fxCal.pub.events.push(ev);
-        calLink='<a class="hb" href="'+fxGoogleCalUrl(ev)+'" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block" title="Add this fixture to Google Calendar">📅 Calendar</a>';
+        fxRegisterShare(f,teamById[f.home_team_id],teamById[f.away_team_id],publicLeague.name||'',matchTime);
+        calLink='<a class="hb" href="'+fxGoogleCalUrl(ev)+'" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block" title="Add this fixture to Google Calendar">📅 Calendar</a> '
+          +'<button class="hb fx-share" aria-label="Share this fixture" onclick="fxShare(\''+f.id+'\')" title="Send this fixture to someone"><svg class="shr-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span class="shr-t"> Share</span></button>';
       }
       return '<div class="fx-entry'+(diff<0?' past':'')+(diff===0?' today':'')+'"><div class="fx-date">'+fmt+'</div>'
         +'<div class="fx-teams">'+esc(teamMap[f.home_team_id]||'?')+'<span class="vs">vs</span>'+esc(teamMap[f.away_team_id]||'?')+'</div>'
@@ -5495,6 +5534,6 @@ if(!navigator.onLine){
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 </script>
 <div style="position:fixed;bottom:6px;right:8px;font-size:.65rem;color:#4a5a4a;opacity:.6;z-index:999;pointer-events:none">v-logout-fix</div>
-<div style="position:fixed;bottom:6px;right:8px;font-family:monospace;font-size:.65rem;color:#34503e;background:#0d1711;padding:2px 6px;border-radius:4px;z-index:9999;pointer-events:none">v74-leagues-header2</div>
+<div style="position:fixed;bottom:6px;right:8px;font-family:monospace;font-size:.65rem;color:#34503e;background:#0d1711;padding:2px 6px;border-radius:4px;z-index:9999;pointer-events:none">v75-share-fixture</div>
 </body>
 </html>
