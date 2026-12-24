@@ -4069,6 +4069,7 @@ function renderCompare(){
     return '<tr><td style="'+s1+'">'+fmt1+'</td><td style="padding:.5rem .5rem;text-align:center;color:var(--dim);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em">'+label+'</td><td style="'+s2+'">'+fmt2+'</td></tr>';
   }
   var h='<div class="cc">'
+    +'<div style="display:flex;justify-content:flex-end;margin-bottom:.6rem"><button class="pr2" onclick="shareHeadToHead(true)" style="font-size:.72rem;margin-right:.4rem">\uD83D\uDCAC Share as text</button><button class="pr2" onclick="shareHeadToHead()" style="font-size:.72rem">\uD83D\uDDBC\uFE0F Share card</button></div>'
     +'<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.5rem">'
     +'<h3 style="margin:0">'+esc(n1)+'</h3><span style="color:var(--dim);font-size:.75rem">VS</span><h3 style="margin:0">'+esc(n2)+'</h3>'
     +'</div>'
@@ -4107,6 +4108,88 @@ function renderCompare(){
     +'</tbody></table>'
     +'</div>';
   el.innerHTML=h;
+}
+
+// ── Share a head-to-head as an image (WhatsApp etc.) ─────────────────────────
+async function shareHeadToHead(asText){
+  var s1=document.getElementById('cmp-p1'),s2=document.getElementById('cmp-p2');
+  var n1=s1&&s1.value,n2=s2&&s2.value;
+  if(!n1||!n2||n1===n2){toast('Pick two different players first',true);return;}
+  var blank={tw:0,tl:0,gp:0,tlw:0,tll:0,tot:0,wp:0,n80:0,b80:0,b100:0,b180:0,hi:0,hiCheckout:0,matches:0};
+  var a=computePlayerStats(n1)||blank,b=computePlayerStats(n2)||blank;
+  if(!a.matches&&!b.matches){toast('Neither player has recorded matches yet',true);return;}
+  try{await document.fonts.load('900 80px "Barlow Condensed"');await document.fonts.load('600 30px "Barlow"');}catch(e){}
+  var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var c=cv.getContext('2d');
+  var cond='"Barlow Condensed","Arial Narrow",Arial,sans-serif',body='"Barlow",Arial,sans-serif';
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d1711');g.addColorStop(1,'#1b2e20');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.strokeStyle='rgba(242,207,74,.09)';c.lineWidth=14;
+  [420,320,220,120].forEach(function(r){c.beginPath();c.arc(W-90,150,r,0,Math.PI*2);c.stroke();});
+  c.textBaseline='alphabetic';c.textAlign='left';
+  c.fillStyle='#f2cf4a';c.font='900 46px '+cond;c.fillText('FLIGHT CHALKER',70,110);
+  c.fillStyle='#9fb5a3';c.font='600 32px '+body;
+  var sub=[(currentLeague&&currentLeague.name)||'',(currentTeam&&currentTeam.team_name)||''].filter(Boolean).join('  \u00b7  ');
+  c.fillText(sub.length>46?sub.slice(0,45)+'\u2026':sub,70,160);
+  function nameSize(name,maxW){var t=String(name).toUpperCase(),fs=96;do{c.font='900 '+fs+'px '+cond;fs-=2;}while(c.measureText(t).width>maxW&&fs>20);return fs+2;}
+  var nfs=Math.min(nameSize(n1,415),nameSize(n2,415));
+  c.fillStyle='#ffffff';c.font='900 '+nfs+'px '+cond;
+  c.textAlign='left';c.fillText(String(n1).toUpperCase(),70,330);
+  c.textAlign='right';c.fillText(String(n2).toUpperCase(),W-70,330);
+  c.textAlign='center';c.fillStyle='#9fb5a3';c.font='700 40px '+cond;c.fillText('VS',W/2,325);
+  c.fillStyle='#9fb5a3';c.font='600 28px '+body;
+  c.textAlign='left';c.fillText(a.matches+' match'+(a.matches===1?'':'es'),70,375);
+  c.textAlign='right';c.fillText(b.matches+' match'+(b.matches===1?'':'es'),W-70,375);
+  var o1=(a.b100||0)+(a.b180||0),o2=(b.b100||0)+(b.b180||0);
+  var rows=[
+    ['GAMES WON',a.tw,b.tw,String(a.tw),String(b.tw),true],
+    ['WIN RATE (GAMES)',a.matches?a.gp:-1,b.matches?b.gp:-1,a.matches?a.gp+'%':'\u2014',b.matches?b.gp+'%':'\u2014',true],
+    ['WIN RATE (LEGS)',a.tot?a.wp:-1,b.tot?b.wp:-1,a.tot?a.wp+'%':'\u2014',b.tot?b.wp+'%':'\u2014',true],
+    [bandLo()+'+ SCORES',a.n80||0,b.n80||0,String(a.n80||0),String(b.n80||0),true],
+    ['100+ SCORES',o1,o2,String(o1),String(o2),true],
+    ['180s',a.b180||0,b.b180||0,String(a.b180||0),String(b.b180||0),true],
+    ['HIGHEST SCORE',a.hi||0,b.hi||0,a.hi?String(a.hi):'\u2014',b.hi?String(b.hi):'\u2014',true],
+    ['HIGHEST CHECKOUT',a.hiCheckout||0,b.hiCheckout||0,a.hiCheckout?String(a.hiCheckout):'\u2014',b.hiCheckout?String(b.hiCheckout):'\u2014',true]
+  ];
+  if(asText){
+    var tl=['\uD83C\uDFAF '+n1+' v '+n2,sub?sub:''].filter(Boolean);
+    var wa=0,wb=0;
+    rows.forEach(function(r){if(r[1]>r[2])wa++;else if(r[2]>r[1])wb++;tl.push(r[0].charAt(0)+r[0].slice(1).toLowerCase()+': '+r[3]+' \u2013 '+r[4]);});
+    tl.push(wa===wb?'All square '+wa+' \u2013 '+wb:(wa>wb?n1:n2)+' leads '+Math.max(wa,wb)+' \u2013 '+Math.min(wa,wb));
+    var txt=tl.join('\n');
+    try{if(navigator.share){await navigator.share({title:n1+' v '+n2,text:txt,url:'https://flightchalker.co.uk/'});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+    try{await navigator.clipboard.writeText(txt+'\n\nhttps://flightchalker.co.uk/');toast('Copied \u2014 paste it into a message');}catch(e){toast('Could not share from this browser',true);}
+    return;
+  }
+  var y0=420,rh=96,w1=0,w2=0;
+  rows.forEach(function(r,i){
+    var y=y0+i*rh,mid=y+rh/2;
+    c.fillStyle=i%2?'rgba(255,255,255,.03)':'rgba(255,255,255,.07)';c.fillRect(50,y,W-100,rh-8);
+    var aW=r[1]>r[2],bW=r[2]>r[1];if(aW)w1++;if(bW)w2++;
+    c.font='900 62px '+cond;c.textBaseline='middle';
+    c.textAlign='left';c.fillStyle=aW?'#f2cf4a':(bW?'#7f9484':'#ffffff');c.fillText(r[3],84,mid-2);
+    c.textAlign='right';c.fillStyle=bW?'#f2cf4a':(aW?'#7f9484':'#ffffff');c.fillText(r[4],W-84,mid-2);
+    c.textAlign='center';c.fillStyle='#9fb5a3';c.font='700 27px '+cond;c.fillText(r[0],W/2,mid);
+  });
+  c.textBaseline='alphabetic';c.textAlign='center';
+  var yEnd=y0+rows.length*rh+20;
+  c.fillStyle='#ffffff';c.font='900 40px '+cond;
+  var verdict=w1===w2?'ALL SQUARE \u00b7 '+w1+' \u2013 '+w2:(w1>w2?n1:n2).toUpperCase()+' LEADS '+Math.max(w1,w2)+' \u2013 '+Math.min(w1,w2);
+  c.fillText(verdict.length>40?verdict.slice(0,39)+'\u2026':verdict,W/2,yEnd+40);
+  c.fillStyle='#9fb5a3';c.font='600 30px '+body;c.fillText('flightchalker.co.uk',W/2,H-45);
+  var blob=await new Promise(function(res){cv.toBlob(res,'image/png');});
+  if(!blob){toast('Could not create the image',true);return;}
+  var fname='flightchalker-'+(n1+'-vs-'+n2).replace(/[^a-z0-9]+/gi,'_').toLowerCase()+'.png';
+  try{
+    var file=new File([blob],fname,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:n1+' v '+n2+' \u00b7 Flight Chalker'});
+      return;
+    }
+  }catch(e){if(e&&e.name==='AbortError')return;}
+  var el=document.createElement('a');el.href=URL.createObjectURL(blob);el.download=fname;
+  document.body.appendChild(el);el.click();
+  setTimeout(function(){URL.revokeObjectURL(el.href);el.remove();},1500);
+  toast('Head to head saved as an image');
 }
 
 // ── Compare all players ──────────────────────────────────────────────────────
@@ -5534,6 +5617,6 @@ if(!navigator.onLine){
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 </script>
 <div style="position:fixed;bottom:6px;right:8px;font-size:.65rem;color:#4a5a4a;opacity:.6;z-index:999;pointer-events:none">v-logout-fix</div>
-<div style="position:fixed;bottom:6px;right:8px;font-family:monospace;font-size:.65rem;color:#34503e;background:#0d1711;padding:2px 6px;border-radius:4px;z-index:9999;pointer-events:none">v75-share-fixture</div>
+<div style="position:fixed;bottom:6px;right:8px;font-family:monospace;font-size:.65rem;color:#34503e;background:#0d1711;padding:2px 6px;border-radius:4px;z-index:9999;pointer-events:none">v76-h2h-share</div>
 </body>
 </html>
