@@ -3941,13 +3941,93 @@ function renderLeaderboard(){
       +(footnote?'<p style="font-size:.68rem;color:var(--dim);margin-top:.6rem;margin-bottom:0">'+footnote+'</p>':'')
       +'</div>';
   }
-  el.innerHTML='<div class="cc" style="text-align:center;padding:.75rem 1rem"><p style="font-size:.82rem;color:var(--dim);margin:0">Team leaderboard across '+rows.length+' player'+(rows.length!==1?'s':'')+'. Select a player above for their full stats, or tap a name below.</p></div>'
+  lbShare={players:rows.length,sections:[
+    {t:'Most Wins',i:'\uD83C\uDFC6',l:byWins.map(function(r){return {n:r.name,v:String(r.tw)};})},
+    {t:'Best Win Rate (Legs)',i:'\uD83C\uDFAF',l:byWinRate.map(function(r){return {n:r.name,v:r.wp+'%'};})},
+    {t:'Most 80+ Scores',i:'\uD83C\uDFAF',l:by80.map(function(r){return {n:r.name,v:String(r.eighties)};})},
+    {t:'Most 100+ Scores',i:'\uD83D\uDCAF',l:by100.map(function(r){return {n:r.name,v:String(r.over100)};})},
+    {t:'Highest Score',i:'\uD83D\uDD25',l:byHigh.map(function(r){return {n:r.name,v:String(r.hi)};})},
+    {t:'Highest Checkout',i:'\uD83C\uDFF9',l:byCheckout.map(function(r){return {n:r.name,v:String(r.hiCheckout)};})}
+  ]};
+  var shareBar='<div style="display:flex;justify-content:flex-end;gap:.5rem;margin-bottom:.75rem;flex-wrap:wrap"><button class="pr2" onclick="shareTeamStats(true)" style="font-size:.72rem">\uD83D\uDCAC Share as text</button><button class="pr2" onclick="shareTeamStats()" style="font-size:.72rem">\uD83D\uDDBC\uFE0F Share card</button></div>';
+  el.innerHTML=shareBar+'<div class="cc" style="text-align:center;padding:.75rem 1rem"><p style="font-size:.82rem;color:var(--dim);margin:0">Team leaderboard across '+rows.length+' player'+(rows.length!==1?'s':'')+'. Select a player above for their full stats, or tap a name below.</p></div>'
     +card('Most Wins','🏆',byWins,function(r){return r.tw;},'No games recorded yet.')
     +card('Best Win Rate (Legs)','🎯',byWinRate,function(r){return r.wp+'%';},'Not enough matches recorded yet.',qualified.length?('Ranked among players with '+MIN_MATCHES+'+ matches played.'):('Showing all players — nobody\u2019s reached '+MIN_MATCHES+' matches yet.'))
     +card('Most 80+ Scores','🎯',by80,function(r){return r.eighties;},'No 80+ scores recorded yet.')
     +card('Most 100+ Scores','💯',by100,function(r){return r.over100;},'No 100+ scores recorded yet.','Counts every score of 100 or more, including 180s.')
     +card('Highest Score','🔥',byHigh,function(r){return r.hi;},'No scores recorded yet.')
     +card('Highest Checkout','🏹',byCheckout,function(r){return r.hiCheckout;},'No checkouts recorded yet.');
+}
+
+// ── Share the team leaderboard (image or text) ───────────────────────────────
+var lbShare=null;
+async function shareTeamStats(asText){
+  if(!lbShare){toast('No team stats to share yet',true);return;}
+  var team=(currentTeam&&currentTeam.team_name)||'',league=(currentLeague&&currentLeague.name)||'';
+  var sub=[team,league].filter(Boolean).join('  \u00b7  ');
+  if(asText){
+    var L=['\uD83D\uDCCA '+(team||'Team')+' stats'+(league?' \u2014 '+league:'')];
+    lbShare.sections.forEach(function(s){
+      if(!s.l.length)return;
+      L.push(s.i+' '+s.t+': '+s.l.map(function(r){return r.n+' '+r.v;}).join(', '));
+    });
+    var txt=L.join('\n');
+    try{if(navigator.share){await navigator.share({title:(team||'Team')+' stats',text:txt,url:'https://flightchalker.co.uk/'});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+    try{await navigator.clipboard.writeText(txt+'\n\nhttps://flightchalker.co.uk/');toast('Copied \u2014 paste it into a message');}catch(e){toast('Could not share from this browser',true);}
+    return;
+  }
+  try{await document.fonts.load('900 80px "Barlow Condensed"');await document.fonts.load('600 30px "Barlow"');}catch(e){}
+  var W=1080,H=1500,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var c=cv.getContext('2d');
+  var cond='"Barlow Condensed","Arial Narrow",Arial,sans-serif',body='"Barlow",Arial,sans-serif';
+  function rr(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d1711');g.addColorStop(1,'#1b2e20');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.strokeStyle='rgba(242,207,74,.09)';c.lineWidth=14;
+  [420,320,220,120].forEach(function(r){c.beginPath();c.arc(W-90,150,r,0,Math.PI*2);c.stroke();});
+  c.textBaseline='alphabetic';c.textAlign='left';
+  c.fillStyle='#f2cf4a';c.font='900 46px '+cond;c.fillText('FLIGHT CHALKER',70,110);
+  c.fillStyle='#9fb5a3';c.font='600 32px '+body;
+  c.fillText(sub.length>46?sub.slice(0,45)+'\u2026':sub,70,160);
+  var title='TEAM STATS',fs=96;
+  do{c.font='900 '+fs+'px '+cond;fs-=6;}while(c.measureText(title).width>W-140&&fs>50);
+  c.fillStyle='#ffffff';c.fillText(title,70,275);
+  var tw=475,th=340,gx=30,gy=24,x0=70,y0=330;
+  var medal=['#f2cf4a','#c3cbd1','#cd8a4b'];
+  lbShare.sections.forEach(function(s,i){
+    var x=x0+(i%2)*(tw+gx),y=y0+Math.floor(i/2)*(th+gy);
+    rr(x,y,tw,th,28);c.fillStyle='rgba(255,255,255,.06)';c.fill();
+    c.strokeStyle='rgba(242,207,74,.35)';c.lineWidth=2;c.stroke();
+    c.textAlign='left';c.fillStyle='#9fb5a3';c.font='700 30px '+cond;
+    c.fillText(s.t.toUpperCase(),x+34,y+56);
+    if(!s.l.length){c.fillStyle='#7f9484';c.font='600 30px '+body;c.fillText('\u2014',x+34,y+140);return;}
+    s.l.forEach(function(r,k){
+      var ry=y+138+k*70;
+      c.beginPath();c.arc(x+52,ry-12,19,0,Math.PI*2);c.fillStyle=medal[k]||'#7f9484';c.fill();
+      c.fillStyle='#0d1711';c.font='900 26px '+cond;c.textAlign='center';c.fillText(String(k+1),x+52,ry-3);
+      c.textAlign='right';c.fillStyle='#f2cf4a';c.font='900 52px '+cond;c.fillText(r.v,x+tw-30,ry+4);
+      var vw=c.measureText(r.v).width;
+      c.textAlign='left';c.fillStyle='#ffffff';
+      var nm=String(r.n),nf=34,maxN=tw-30-vw-100;
+      do{c.font='700 '+nf+'px '+body;nf-=2;}while(c.measureText(nm).width>maxN&&nf>18);
+      c.fillText(nm,x+86,ry);
+    });
+  });
+  c.textAlign='center';c.fillStyle='#9fb5a3';c.font='600 30px '+body;
+  c.fillText(lbShare.players+' player'+(lbShare.players===1?'':'s')+'  \u00b7  flightchalker.co.uk',W/2,H-45);
+  var blob=await new Promise(function(res){cv.toBlob(res,'image/png');});
+  if(!blob){toast('Could not create the image',true);return;}
+  var fname='flightchalker-'+(team||'team').replace(/[^a-z0-9]+/gi,'_').toLowerCase()+'-stats.png';
+  try{
+    var file=new File([blob],fname,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:(team||'Team')+' stats \u00b7 Flight Chalker'});
+      return;
+    }
+  }catch(e){if(e&&e.name==='AbortError')return;}
+  var el=document.createElement('a');el.href=URL.createObjectURL(blob);el.download=fname;
+  document.body.appendChild(el);el.click();
+  setTimeout(function(){URL.revokeObjectURL(el.href);el.remove();},1500);
+  toast('Team stats saved as an image');
 }
 
 // ── Shareable player profile card (PNG image) ─────────────────────────────────
@@ -5617,6 +5697,6 @@ if(!navigator.onLine){
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 </script>
 <div style="position:fixed;bottom:6px;right:8px;font-size:.65rem;color:#4a5a4a;opacity:.6;z-index:999;pointer-events:none">v-logout-fix</div>
-<div style="position:fixed;bottom:6px;right:8px;font-family:monospace;font-size:.65rem;color:#34503e;background:#0d1711;padding:2px 6px;border-radius:4px;z-index:9999;pointer-events:none">v76-h2h-share</div>
+<div style="position:fixed;bottom:6px;right:8px;font-family:monospace;font-size:.65rem;color:#34503e;background:#0d1711;padding:2px 6px;border-radius:4px;z-index:9999;pointer-events:none">v77-team-stats-share</div>
 </body>
 </html>
